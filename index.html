@@ -1,1 +1,1133 @@
 
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Evidence Timeline (People • Places • Time • Activity • Documents)</title>
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous" />
+  <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css" rel="stylesheet" crossorigin="anonymous" />
+
+  <style>
+    :root{
+      --bg: #0b0d10;
+      --panel: rgba(255,255,255,.06);
+      --panel2: rgba(255,255,255,.08);
+      --line: rgba(255,255,255,.18);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.70);
+      --accent: #9ad5ff;
+      --good: #55d39a;
+      --warn: #ffd27d;
+      --bad: #ff6b6b;
+    }
+    body{ background: radial-gradient(1200px 600px at 10% 0%, rgba(154,213,255,.16), transparent 50%), radial-gradient(900px 500px at 90% 10%, rgba(255,210,125,.12), transparent 50%), var(--bg); color: var(--text); }
+    .app-shell{ max-width: 1100px; margin: 0 auto; padding: 18px 14px 40px; }
+    .topbar{ display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap; padding: 14px 14px; border-radius: 16px; background: linear-gradient(180deg, var(--panel2), var(--panel)); border: 1px solid var(--line); box-shadow: 0 14px 30px rgba(0,0,0,.30); }
+    .brand{ display:flex; gap:12px; align-items:center; }
+    .brand .logo{ width:44px; height:44px; border-radius: 14px; background: linear-gradient(135deg, rgba(154,213,255,.35), rgba(255,210,125,.25)); border: 1px solid var(--line); display:flex; align-items:center; justify-content:center; }
+    .brand .logo i{ color: rgba(255,255,255,.9); }
+    .brand h1{ font-size: 16px; margin:0; font-weight:700; letter-spacing:.2px; }
+    .brand .sub{ margin:0; font-size: 12px; color: var(--muted); }
+    .btn-strong{ border: 1px solid rgba(255,255,255,.20); background: rgba(255,255,255,.08); color: var(--text); }
+    .btn-strong:hover{ background: rgba(255,255,255,.12); color: var(--text); }
+    .btn-accent{ border: 1px solid rgba(154,213,255,.55); background: rgba(154,213,255,.15); color: var(--text); }
+    .btn-accent:hover{ background: rgba(154,213,255,.22); color: var(--text); }
+    .btn-danger-soft{ border: 1px solid rgba(255,107,107,.55); background: rgba(255,107,107,.13); color: var(--text); }
+    .btn-danger-soft:hover{ background: rgba(255,107,107,.20); color: var(--text); }
+    .pill{ display:inline-flex; gap:8px; align-items:center; padding: 6px 10px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); color: var(--muted); font-size: 12px; }
+    .pill b{ color: var(--text); font-weight: 700; }
+    .panel{ border-radius: 16px; background: linear-gradient(180deg, var(--panel2), var(--panel)); border: 1px solid var(--line); box-shadow: 0 14px 30px rgba(0,0,0,.25); }
+    .content{ margin-top: 12px; padding: 14px; }
+    .controls{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:space-between; }
+    .controls .left{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+    .controls .right{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+    .form-control, .form-select{ background: rgba(0,0,0,.25); color: var(--text); border: 1px solid rgba(255,255,255,.20); }
+    .form-control:focus, .form-select:focus{ border-color: rgba(154,213,255,.70); box-shadow: 0 0 0 .25rem rgba(154,213,255,.12); background: rgba(0,0,0,.25); color: var(--text); }
+    .form-control::placeholder{ color: rgba(255,255,255,.45); }
+    .small-note{ color: var(--muted); font-size: 12px; }
+
+    .timeline-wrap{ margin-top: 14px; position: relative; }
+    .year-rail{ position: sticky; top: 12px; align-self: start; max-height: calc(100vh - 24px); overflow:auto; padding-right: 6px; }
+    .year-rail a{ display:block; padding: 7px 10px; margin: 4px 0; border-radius: 10px; text-decoration:none; color: var(--muted); border: 1px solid transparent; }
+    .year-rail a:hover{ background: rgba(255,255,255,.06); color: var(--text); border-color: rgba(255,255,255,.12); }
+    .year-rail a.active{ background: rgba(154,213,255,.14); border-color: rgba(154,213,255,.35); color: var(--text); }
+
+    .timeline{ position: relative; padding-left: 18px; }
+    .timeline:before{ content:""; position:absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: rgba(255,255,255,.16); border-radius: 999px; }
+    .year-header{ position: relative; padding: 10px 12px; border-radius: 14px; background: rgba(255,255,255,.05); border: 1px dashed rgba(255,255,255,.18); margin: 18px 0 10px; }
+    .year-header:before{ content:""; position:absolute; left: -18px; top: 14px; width: 14px; height: 14px; border-radius: 999px; background: rgba(154,213,255,.30); border: 1px solid rgba(154,213,255,.55); box-shadow: 0 0 0 5px rgba(154,213,255,.10); }
+    .year-header h2{ margin:0; font-size: 14px; font-weight: 800; letter-spacing: .3px; }
+    .year-header .meta{ margin-top: 3px; font-size: 12px; color: var(--muted); }
+    .event-card{ position: relative; margin: 10px 0; padding: 12px 12px; border-radius: 16px; background: rgba(0,0,0,.18); border: 1px solid rgba(255,255,255,.14); }
+    .event-card:before{ content:""; position:absolute; left: -18px; top: 16px; width: 14px; height: 14px; border-radius: 999px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); }
+    .event-title{ display:flex; gap:10px; align-items:start; justify-content:space-between; flex-wrap:wrap; }
+    .event-title .left{ min-width: 240px; }
+    .event-title h3{ margin:0; font-size: 14px; font-weight: 800; }
+    .event-title .when{ color: var(--muted); font-size: 12px; margin-top: 3px; }
+    .event-title .actions{ display:flex; gap:8px; align-items:center; }
+    .icon-btn{ width: 38px; height: 34px; border-radius: 12px; display:inline-flex; align-items:center; justify-content:center; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.06); color: var(--text); }
+    .icon-btn:hover{ background: rgba(255,255,255,.12); }
+    .kv{ margin-top: 8px; display:grid; grid-template-columns: 110px 1fr; gap: 6px 10px; }
+    .kv .k{ color: var(--muted); font-size: 12px; }
+    .kv .v{ color: var(--text); font-size: 12px; word-break: break-word; }
+    .badges{ margin-top: 10px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .badge-soft{ display:inline-flex; gap:8px; align-items:center; padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.06); font-size: 12px; color: var(--muted); }
+    .badge-soft.good{ border-color: rgba(85,211,154,.45); background: rgba(85,211,154,.10); color: rgba(226,255,244,.95); }
+    .badge-soft.warn{ border-color: rgba(255,210,125,.45); background: rgba(255,210,125,.10); color: rgba(255,246,229,.95); }
+    .badge-soft.bad{ border-color: rgba(255,107,107,.45); background: rgba(255,107,107,.10); color: rgba(255,235,235,.95); }
+    .doc-actions{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+    .doc-actions .btn{ padding: 6px 10px; border-radius: 12px; font-size: 12px; }
+    .empty{ padding: 16px; border-radius: 16px; border: 1px dashed rgba(255,255,255,.20); background: rgba(255,255,255,.03); color: var(--muted); }
+    .modal-content{ background: #0c0f13; color: var(--text); border: 1px solid rgba(255,255,255,.14); border-radius: 16px; }
+    .modal-header, .modal-footer{ border-color: rgba(255,255,255,.10); }
+    .form-text{ color: rgba(255,255,255,.55); }
+    .danger-text{ color: rgba(255,107,107,.95); }
+    .footer-note{ margin-top: 14px; color: var(--muted); font-size: 12px; }
+    @media (max-width: 992px){
+      .year-rail{ position: relative; max-height: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"><i class="fa-solid fa-timeline"></i></div>
+        <div>
+          <h1>Evidence Timeline</h1>
+          <p class="sub">Every entry: person • place • time • activity. “Certified” requires an uploaded document.</p>
+        </div>
+      </div>
+      <div class="d-flex gap-2 flex-wrap align-items-center">
+        <span class="pill"><i class="fa-solid fa-users"></i> Users: <b id="pillUsers">0</b></span>
+        <span class="pill"><i class="fa-solid fa-list"></i> Entries: <b id="pillEntries">0</b></span>
+        <span class="pill"><i class="fa-solid fa-certificate"></i> Certified: <b id="pillCertified">0</b></span>
+      </div>
+    </div>
+
+    <div class="panel content">
+      <div class="controls">
+        <div class="left">
+          <button id="btnAddUser" class="btn btn-strong"><i class="fa-solid fa-user-plus me-2"></i>Enter User</button>
+          <button id="btnAddEntry" class="btn btn-accent"><i class="fa-solid fa-plus me-2"></i>Enter on Timeline</button>
+          <button id="btnReset" class="btn btn-danger-soft"><i class="fa-solid fa-rotate-left me-2"></i>Reset (Local)</button>
+        </div>
+        <div class="right">
+          <div class="input-group" style="min-width: 280px;">
+            <span class="input-group-text" style="background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.20); color: var(--muted);"><i class="fa-solid fa-magnifying-glass"></i></span>
+            <input id="searchBox" class="form-control" placeholder="Search person, place, activity…" />
+          </div>
+          <select id="filterCertified" class="form-select" style="max-width: 220px;">
+            <option value="all">All entries</option>
+            <option value="certified">Certified only</option>
+            <option value="uncertified">Uncertified only</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row g-3 timeline-wrap">
+        <div class="col-lg-3">
+          <div class="panel p-3">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <div class="small-note" style="font-weight:700; letter-spacing:.25px;">Year Navigation</div>
+                <div class="small-note">1979 → 2030</div>
+              </div>
+              <button id="btnToday" class="btn btn-strong btn-sm"><i class="fa-solid fa-crosshairs me-2"></i>Jump</button>
+            </div>
+            <div id="yearRail" class="year-rail mt-2" aria-label="Year navigation"></div>
+          </div>
+
+          <div class="panel p-3 mt-3">
+            <div class="small-note" style="font-weight:700; letter-spacing:.25px;">Users</div>
+            <div class="small-note">Used for the “person” field.</div>
+            <div id="usersList" class="mt-2"></div>
+          </div>
+        </div>
+
+        <div class="col-lg-9">
+          <div class="panel p-3">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <div>
+                <div class="small-note" style="font-weight:700; letter-spacing:.25px;">Timeline</div>
+                <div class="small-note">Entries are sorted by date/time; edit (pen) or delete (trash) any item.</div>
+              </div>
+              <div class="d-flex gap-2 flex-wrap">
+                <button id="btnExport" class="btn btn-strong btn-sm"><i class="fa-solid fa-file-export me-2"></i>Export JSON</button>
+                <label class="btn btn-strong btn-sm mb-0">
+                  <i class="fa-solid fa-file-import me-2"></i>Import JSON
+                  <input id="importFile" type="file" accept="application/json" hidden />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div id="timelineContainer" class="timeline mt-3" aria-live="polite"></div>
+          <div class="footer-note">
+            Storage: metadata is saved in LocalStorage; uploaded documents are stored in IndexedDB on this device. Export/Import moves metadata and (optionally) attachment pointers; attachments themselves are not exported by browsers reliably without manual downloads.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add/Edit User Modal -->
+  <div class="modal fade" id="userModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="userModalTitle">Enter User</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="userId" />
+          <div class="mb-3">
+            <label class="form-label">First name</label>
+            <input id="userFirst" class="form-control" placeholder="First name" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Last name</label>
+            <input id="userLast" class="form-control" placeholder="Last name" />
+          </div>
+          <div class="small-note">Users are stored locally only (this device).</div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-strong" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" id="btnSaveUser" class="btn btn-accent"><i class="fa-solid fa-check me-2"></i>Save User</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add/Edit Entry Modal -->
+  <div class="modal fade" id="entryModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="entryModalTitle">Enter on Timeline</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="entryId" />
+          <input type="hidden" id="entryAttachmentId" />
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Person (required)</label>
+              <div class="d-flex gap-2">
+                <select id="entryPersonSelect" class="form-select">
+                  <option value="">Select a user…</option>
+                </select>
+                <button id="btnQuickAddUser" class="btn btn-strong" type="button" title="Add user"><i class="fa-solid fa-user-plus"></i></button>
+              </div>
+              <div class="form-text">If you don’t want to create a user, type the person name below.</div>
+              <input id="entryPersonText" class="form-control mt-2" placeholder="Or type person name (fallback)" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Place (required)</label>
+              <input id="entryPlace" class="form-control" placeholder="City / address / location" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Time (required)</label>
+              <input id="entryTime" type="datetime-local" class="form-control" />
+              <div class="form-text">Use the most accurate time you have. You can update later.</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Activity (required)</label>
+              <input id="entryActivity" class="form-control" placeholder="What happened" />
+            </div>
+            <div class="col-12">
+              <label class="form-label">Document upload (required for “Certified”)</label>
+              <input id="entryDoc" type="file" class="form-control" />
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-2">
+                <div id="docStatus" class="small-note">No document currently attached.</div>
+                <div class="doc-actions">
+                  <button id="btnOpenDoc" class="btn btn-strong btn-sm" type="button" disabled><i class="fa-solid fa-up-right-from-square me-2"></i>Open</button>
+                  <button id="btnDownloadDoc" class="btn btn-strong btn-sm" type="button" disabled><i class="fa-solid fa-download me-2"></i>Download</button>
+                  <button id="btnRemoveDoc" class="btn btn-danger-soft btn-sm" type="button" disabled><i class="fa-solid fa-trash-can me-2"></i>Remove</button>
+                </div>
+              </div>
+              <div class="form-text">Upload any supporting document. Without it, the entry can exist but will be marked “Not certified.”</div>
+            </div>
+          </div>
+          <div id="entryError" class="mt-3 danger-text" style="display:none;"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-strong" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" id="btnSaveEntry" class="btn btn-accent"><i class="fa-solid fa-check me-2"></i>Save Entry</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div class="modal fade" id="confirmModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="confirmTitle">Confirm</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="confirmBody">Are you sure?</div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-strong" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" id="btnConfirmYes" class="btn btn-danger-soft"><i class="fa-solid fa-triangle-exclamation me-2"></i>Yes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script>
+    (function(){
+      "use strict";
+
+      const APP = {
+        startYear: 1979,
+        endYear: 2030,
+        lsKey: "evidence_timeline_state_v1",
+        dbName: "evidence_timeline_db_v1",
+        dbVersion: 1,
+        dbStore: "attachments",
+        state: { users: [], entries: [], version: 1 },
+        ui: {}
+      };
+
+      function uid(prefix){
+        const t = Date.now().toString(36);
+        const r = Math.random().toString(36).slice(2, 10);
+        return `${prefix}_${t}_${r}`;
+      }
+
+      function toIsoLocal(dt){
+        if(!dt) return "";
+        const d = (dt instanceof Date) ? dt : new Date(dt);
+        const pad = (n) => String(n).padStart(2, "0");
+        const yyyy = d.getFullYear();
+        const mm = pad(d.getMonth()+1);
+        const dd = pad(d.getDate());
+        const hh = pad(d.getHours());
+        const mi = pad(d.getMinutes());
+        return `${yyyy}-${mm}-${dd}T${hh}:${mi}`;
+      }
+
+      function fmtWhen(iso){
+        try{
+          const d = new Date(iso);
+          const opts = { year:"numeric", month:"short", day:"2-digit", hour:"2-digit", minute:"2-digit" };
+          return d.toLocaleString(undefined, opts);
+        }catch(_){
+          return iso || "";
+        }
+      }
+
+      function safeText(s){
+        return String(s ?? "").trim();
+      }
+
+      function isWithinRange(iso){
+        const d = new Date(iso);
+        if(Number.isNaN(d.getTime())) return false;
+        const y = d.getFullYear();
+        return y >= APP.startYear && y <= APP.endYear;
+      }
+
+      function computeCertifiedCount(){
+        return APP.state.entries.filter(e => !!e.attachmentId).length;
+      }
+
+      function saveState(){
+        localStorage.setItem(APP.lsKey, JSON.stringify(APP.state));
+      }
+
+      function loadState(){
+        const raw = localStorage.getItem(APP.lsKey);
+        if(!raw) return false;
+        try{
+          const parsed = JSON.parse(raw);
+          if(!parsed || typeof parsed !== "object") return false;
+          APP.state = { users: Array.isArray(parsed.users) ? parsed.users : [], entries: Array.isArray(parsed.entries) ? parsed.entries : [], version: parsed.version || 1 };
+          return true;
+        }catch(_){
+          return false;
+        }
+      }
+
+      function clearState(){
+        localStorage.removeItem(APP.lsKey);
+        APP.state = { users: [], entries: [], version: 1 };
+      }
+
+      function openDb(){
+        return new Promise((resolve, reject) => {
+          const req = indexedDB.open(APP.dbName, APP.dbVersion);
+          req.onupgradeneeded = (ev) => {
+            const db = ev.target.result;
+            if(!db.objectStoreNames.contains(APP.dbStore)){
+              db.createObjectStore(APP.dbStore, { keyPath: "id" });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      function dbPutAttachment(db, rec){
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(APP.dbStore, "readwrite");
+          const store = tx.objectStore(APP.dbStore);
+          store.put(rec);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      function dbGetAttachment(db, id){
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(APP.dbStore, "readonly");
+          const store = tx.objectStore(APP.dbStore);
+          const req = store.get(id);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      function dbDeleteAttachment(db, id){
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(APP.dbStore, "readwrite");
+          const store = tx.objectStore(APP.dbStore);
+          store.delete(id);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      function seedIfEmpty(){
+        if(APP.state.users.length || APP.state.entries.length) return;
+        const meId = uid("user");
+        APP.state.users.push({ id: meId, first: "Jason", last: "Wallace", createdAt: Date.now() });
+        const birthIso = "1979-02-20T00:00";
+        APP.state.entries.push({
+          id: uid("entry"),
+          personId: meId,
+          personText: "",
+          place: "Unknown",
+          time: birthIso,
+          activity: "Birth (seed entry)",
+          attachmentId: "",
+          attachmentMeta: null,
+          createdAt: Date.now(),
+          updatedAt: Date.now()
+        });
+        saveState();
+      }
+
+      function getUserDisplay(u){
+        const first = safeText(u.first);
+        const last = safeText(u.last);
+        return safeText(`${first} ${last}`) || "Unnamed";
+      }
+
+      function resolvePerson(entry){
+        const pid = safeText(entry.personId);
+        if(pid){
+          const u = APP.state.users.find(x => x.id === pid);
+          if(u) return getUserDisplay(u);
+        }
+        return safeText(entry.personText) || "Unknown";
+      }
+
+      function sortEntries(){
+        APP.state.entries.sort((a, b) => {
+          const ta = new Date(a.time).getTime();
+          const tb = new Date(b.time).getTime();
+          if(ta !== tb) return ta - tb;
+          return (a.createdAt || 0) - (b.createdAt || 0);
+        });
+      }
+
+      function buildYearRail(){
+        const rail = APP.ui.yearRail;
+        rail.innerHTML = "";
+        for(let y = APP.startYear; y <= APP.endYear; y++){
+          const a = document.createElement("a");
+          a.href = `#year_${y}`;
+          a.textContent = String(y);
+          a.dataset.year = String(y);
+          a.addEventListener("click", (e) => {
+            e.preventDefault();
+            const el = document.getElementById(`year_${y}`);
+            if(el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+          rail.appendChild(a);
+        }
+      }
+
+      function setActiveYearInRail(year){
+        const links = APP.ui.yearRail.querySelectorAll("a");
+        links.forEach(a => a.classList.toggle("active", a.dataset.year === String(year)));
+      }
+
+      function buildUsersPanel(){
+        APP.ui.usersList.innerHTML = "";
+        if(!APP.state.users.length){
+          APP.ui.usersList.innerHTML = `<div class="empty">No users yet. Use “Enter User”.</div>`;
+          return;
+        }
+        const list = document.createElement("div");
+        list.className = "d-grid gap-2";
+        for(const u of APP.state.users.slice().sort((a,b)=>getUserDisplay(a).localeCompare(getUserDisplay(b)))){
+          const row = document.createElement("div");
+          row.className = "d-flex justify-content-between align-items-center";
+          row.style.gap = "10px";
+          row.style.padding = "10px 10px";
+          row.style.borderRadius = "14px";
+          row.style.border = "1px solid rgba(255,255,255,.12)";
+          row.style.background = "rgba(255,255,255,.04)";
+          const left = document.createElement("div");
+          left.innerHTML = `<div style="font-weight:800; font-size:13px;">${escapeHtml(getUserDisplay(u))}</div><div class="small-note">ID: ${escapeHtml(u.id)}</div>`;
+          const right = document.createElement("div");
+          right.className = "d-flex gap-2";
+          const edit = document.createElement("button");
+          edit.className = "icon-btn";
+          edit.title = "Edit user";
+          edit.innerHTML = `<i class="fa-solid fa-pen"></i>`;
+          edit.addEventListener("click", () => openUserModal(u));
+          const del = document.createElement("button");
+          del.className = "icon-btn";
+          del.title = "Delete user";
+          del.innerHTML = `<i class="fa-solid fa-trash-can"></i>`;
+          del.addEventListener("click", () => confirmDeleteUser(u.id));
+          right.appendChild(edit);
+          right.appendChild(del);
+          row.appendChild(left);
+          row.appendChild(right);
+          list.appendChild(row);
+        }
+        APP.ui.usersList.appendChild(list);
+      }
+
+      function buildPersonSelect(){
+        const sel = APP.ui.entryPersonSelect;
+        sel.innerHTML = `<option value="">Select a user…</option>`;
+        const users = APP.state.users.slice().sort((a,b)=>getUserDisplay(a).localeCompare(getUserDisplay(b)));
+        for(const u of users){
+          const opt = document.createElement("option");
+          opt.value = u.id;
+          opt.textContent = getUserDisplay(u);
+          sel.appendChild(opt);
+        }
+      }
+
+      function escapeHtml(s){
+        return String(s ?? "")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#039;");
+      }
+
+      function applyFilters(entries){
+        const q = safeText(APP.ui.searchBox.value).toLowerCase();
+        const certMode = APP.ui.filterCertified.value;
+        let out = entries;
+        if(certMode === "certified") out = out.filter(e => !!e.attachmentId);
+        if(certMode === "uncertified") out = out.filter(e => !e.attachmentId);
+        if(q){
+          out = out.filter(e => {
+            const person = resolvePerson(e).toLowerCase();
+            const place = safeText(e.place).toLowerCase();
+            const act = safeText(e.activity).toLowerCase();
+            return person.includes(q) || place.includes(q) || act.includes(q);
+          });
+        }
+        return out;
+      }
+
+      function buildTimeline(){
+        sortEntries();
+        const entries = applyFilters(APP.state.entries);
+        const container = APP.ui.timelineContainer;
+        container.innerHTML = "";
+
+        if(!entries.length){
+          container.innerHTML = `<div class="empty">No entries match current filters. Use “Enter on Timeline”.</div>`;
+          return;
+        }
+
+        let lastYear = null;
+        for(const e of entries){
+          const d = new Date(e.time);
+          const y = Number.isNaN(d.getTime()) ? null : d.getFullYear();
+
+          if(y !== null && y !== lastYear){
+            lastYear = y;
+            const yearHeader = document.createElement("div");
+            yearHeader.className = "year-header";
+            yearHeader.id = `year_${y}`;
+            const countForYear = entries.filter(x => new Date(x.time).getFullYear() === y).length;
+            yearHeader.innerHTML = `<h2>${escapeHtml(String(y))}</h2><div class="meta">${countForYear} entr${countForYear===1?"y":"ies"}</div>`;
+            container.appendChild(yearHeader);
+          }
+
+          const card = document.createElement("div");
+          card.className = "event-card";
+          card.dataset.entryId = e.id;
+
+          const person = resolvePerson(e);
+          const place = safeText(e.place);
+          const when = fmtWhen(e.time);
+          const act = safeText(e.activity);
+          const certified = !!e.attachmentId;
+
+          const certBadge = certified
+            ? `<span class="badge-soft good"><i class="fa-solid fa-certificate"></i> Certified</span>`
+            : `<span class="badge-soft warn"><i class="fa-regular fa-circle-xmark"></i> Not certified (no document)</span>`;
+
+          const rangeBadge = isWithinRange(e.time)
+            ? `<span class="badge-soft good"><i class="fa-solid fa-check"></i> In range</span>`
+            : `<span class="badge-soft bad"><i class="fa-solid fa-triangle-exclamation"></i> Out of range (${APP.startYear}–${APP.endYear})</span>`;
+
+          card.innerHTML = `
+            <div class="event-title">
+              <div class="left">
+                <h3>${escapeHtml(act || "(No activity)")}</h3>
+                <div class="when"><i class="fa-regular fa-clock me-2"></i>${escapeHtml(when || "(No time)")}</div>
+              </div>
+              <div class="actions">
+                <button class="icon-btn" data-action="edit" title="Edit entry"><i class="fa-solid fa-pen"></i></button>
+                <button class="icon-btn" data-action="delete" title="Delete entry"><i class="fa-solid fa-trash-can"></i></button>
+              </div>
+            </div>
+            <div class="kv">
+              <div class="k">Person</div><div class="v">${escapeHtml(person)}</div>
+              <div class="k">Place</div><div class="v">${escapeHtml(place)}</div>
+              <div class="k">Time</div><div class="v">${escapeHtml(safeText(e.time))}</div>
+            </div>
+            <div class="badges">
+              ${certBadge}
+              ${rangeBadge}
+              ${certified && e.attachmentMeta ? `<span class="badge-soft"><i class="fa-solid fa-paperclip"></i>${escapeHtml(e.attachmentMeta.name || "Document")}</span>` : ``}
+            </div>
+            <div class="doc-actions mt-2">
+              <button class="btn btn-strong btn-sm" data-action="openDoc" ${certified ? "" : "disabled"}><i class="fa-solid fa-up-right-from-square me-2"></i>Open Doc</button>
+              <button class="btn btn-strong btn-sm" data-action="downloadDoc" ${certified ? "" : "disabled"}><i class="fa-solid fa-download me-2"></i>Download Doc</button>
+            </div>
+          `;
+
+          card.querySelector('[data-action="edit"]').addEventListener("click", () => openEntryModal(e));
+          card.querySelector('[data-action="delete"]').addEventListener("click", () => confirmDeleteEntry(e.id));
+          card.querySelector('[data-action="openDoc"]').addEventListener("click", () => openAttachmentForEntry(e.id, "open"));
+          card.querySelector('[data-action="downloadDoc"]').addEventListener("click", () => openAttachmentForEntry(e.id, "download"));
+          container.appendChild(card);
+        }
+
+        updateCounters();
+      }
+
+      function updateCounters(){
+        APP.ui.pillUsers.textContent = String(APP.state.users.length);
+        APP.ui.pillEntries.textContent = String(APP.state.entries.length);
+        APP.ui.pillCertified.textContent = String(computeCertifiedCount());
+      }
+
+      function observeYearHeaders(){
+        const headers = APP.ui.timelineContainer.querySelectorAll(".year-header");
+        if(!headers.length) return;
+        const obs = new IntersectionObserver((entries) => {
+          const visible = entries.filter(e => e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+          if(!visible) return;
+          const id = visible.target.id || "";
+          const year = id.replace("year_","");
+          if(year) setActiveYearInRail(year);
+        }, { root: null, threshold: [0.15, 0.35, 0.55] });
+        headers.forEach(h => obs.observe(h));
+      }
+
+      function openUserModal(user){
+        APP.ui.userId.value = user ? user.id : "";
+        APP.ui.userFirst.value = user ? safeText(user.first) : "";
+        APP.ui.userLast.value = user ? safeText(user.last) : "";
+        APP.ui.userModalTitle.textContent = user ? "Edit User" : "Enter User";
+        APP.ui.userModal.show();
+      }
+
+      function saveUserFromModal(){
+        const id = safeText(APP.ui.userId.value);
+        const first = safeText(APP.ui.userFirst.value);
+        const last = safeText(APP.ui.userLast.value);
+        if(!first && !last) return;
+
+        if(id){
+          const u = APP.state.users.find(x => x.id === id);
+          if(u){
+            u.first = first;
+            u.last = last;
+            u.updatedAt = Date.now();
+          }
+        }else{
+          APP.state.users.push({ id: uid("user"), first, last, createdAt: Date.now() });
+        }
+        saveState();
+        buildPersonSelect();
+        buildUsersPanel();
+        buildTimeline();
+        APP.ui.userModal.hide();
+      }
+
+      function confirmDeleteUser(userId){
+        const u = APP.state.users.find(x => x.id === userId);
+        if(!u) return;
+        showConfirm("Delete user", `Delete user “${getUserDisplay(u)}”? Entries that reference this user will fall back to typed person text.`,
+          () => {
+            APP.state.users = APP.state.users.filter(x => x.id !== userId);
+            for(const e of APP.state.entries){
+              if(e.personId === userId){
+                e.personText = resolvePerson(e);
+                e.personId = "";
+                e.updatedAt = Date.now();
+              }
+            }
+            saveState();
+            buildPersonSelect();
+            buildUsersPanel();
+            buildTimeline();
+          }
+        );
+      }
+
+      function openEntryModal(entry){
+        APP.ui.entryId.value = entry ? entry.id : "";
+        APP.ui.entryAttachmentId.value = entry ? safeText(entry.attachmentId) : "";
+        APP.ui.entryPlace.value = entry ? safeText(entry.place) : "";
+        APP.ui.entryTime.value = entry ? toIsoLocal(entry.time) : "";
+        APP.ui.entryActivity.value = entry ? safeText(entry.activity) : "";
+        APP.ui.entryPersonSelect.value = entry ? safeText(entry.personId) : "";
+        APP.ui.entryPersonText.value = entry ? safeText(entry.personText) : "";
+        APP.ui.entryDoc.value = "";
+        APP.ui.entryModalTitle.textContent = entry ? "Edit Timeline Entry" : "Enter on Timeline";
+        APP.ui.entryError.style.display = "none";
+        refreshDocStatusInEntryModal(entry ? entry.id : "");
+        APP.ui.entryModal.show();
+      }
+
+      async function refreshDocStatusInEntryModal(entryId){
+        const entry = entryId ? APP.state.entries.find(x => x.id === entryId) : null;
+        const attachId = entry ? safeText(entry.attachmentId) : safeText(APP.ui.entryAttachmentId.value);
+        const has = !!attachId;
+
+        APP.ui.btnOpenDoc.disabled = !has;
+        APP.ui.btnDownloadDoc.disabled = !has;
+        APP.ui.btnRemoveDoc.disabled = !has;
+
+        if(!has){
+          APP.ui.docStatus.textContent = "No document currently attached.";
+          return;
+        }
+
+        const meta = entry && entry.attachmentMeta ? entry.attachmentMeta : null;
+        if(meta && meta.name){
+          APP.ui.docStatus.textContent = `Attached: ${meta.name} (${meta.type || "unknown"}, ${meta.size || "?"} bytes)`;
+        }else{
+          APP.ui.docStatus.textContent = `Document attached (ID: ${attachId}).`;
+        }
+      }
+
+      function validateEntryInput(){
+        const personId = safeText(APP.ui.entryPersonSelect.value);
+        const personText = safeText(APP.ui.entryPersonText.value);
+        const place = safeText(APP.ui.entryPlace.value);
+        const time = safeText(APP.ui.entryTime.value);
+        const activity = safeText(APP.ui.entryActivity.value);
+
+        if(!personId && !personText) return "Person is required (select a user or type a name).";
+        if(!place) return "Place is required.";
+        if(!time) return "Time is required.";
+        if(!activity) return "Activity is required.";
+        if(!isWithinRange(time)) return `Time must be between ${APP.startYear} and ${APP.endYear}.`;
+        return "";
+      }
+
+      async function saveEntryFromModal(){
+        const err = validateEntryInput();
+        if(err){
+          APP.ui.entryError.textContent = err;
+          APP.ui.entryError.style.display = "block";
+          return;
+        }
+        APP.ui.entryError.style.display = "none";
+
+        const id = safeText(APP.ui.entryId.value);
+        const personId = safeText(APP.ui.entryPersonSelect.value);
+        const personText = safeText(APP.ui.entryPersonText.value);
+        const place = safeText(APP.ui.entryPlace.value);
+        const time = safeText(APP.ui.entryTime.value);
+        const activity = safeText(APP.ui.entryActivity.value);
+
+        const file = APP.ui.entryDoc.files && APP.ui.entryDoc.files[0] ? APP.ui.entryDoc.files[0] : null;
+
+        let db = null;
+        try{
+          db = await openDb();
+        }catch(e){
+          APP.ui.entryError.textContent = `IndexedDB error (documents cannot be stored): ${e && e.message ? e.message : String(e)}`;
+          APP.ui.entryError.style.display = "block";
+          return;
+        }
+
+        let entry = null;
+        if(id){
+          entry = APP.state.entries.find(x => x.id === id);
+        }
+        if(!entry){
+          entry = {
+            id: uid("entry"),
+            personId: "",
+            personText: "",
+            place: "",
+            time: "",
+            activity: "",
+            attachmentId: "",
+            attachmentMeta: null,
+            createdAt: Date.now(),
+            updatedAt: Date.now()
+          };
+          APP.state.entries.push(entry);
+        }
+
+        entry.personId = personId;
+        entry.personText = personId ? "" : personText;
+        entry.place = place;
+        entry.time = time;
+        entry.activity = activity;
+        entry.updatedAt = Date.now();
+
+        if(file){
+          const attId = entry.attachmentId || uid("att");
+          const rec = {
+            id: attId,
+            name: file.name,
+            type: file.type || "application/octet-stream",
+            size: file.size,
+            lastModified: file.lastModified,
+            blob: file
+          };
+          await dbPutAttachment(db, rec);
+          entry.attachmentId = attId;
+          entry.attachmentMeta = { name: rec.name, type: rec.type, size: rec.size, lastModified: rec.lastModified };
+        }
+
+        saveState();
+        buildTimeline();
+        observeYearHeaders();
+        updateCounters();
+        APP.ui.entryModal.hide();
+      }
+
+      function confirmDeleteEntry(entryId){
+        const e = APP.state.entries.find(x => x.id === entryId);
+        if(!e) return;
+        showConfirm("Delete entry", `Delete this entry?\n\n${resolvePerson(e)} — ${safeText(e.activity)} — ${fmtWhen(e.time)}`,
+          async () => {
+            const attachId = safeText(e.attachmentId);
+            APP.state.entries = APP.state.entries.filter(x => x.id !== entryId);
+            saveState();
+            buildTimeline();
+            observeYearHeaders();
+            updateCounters();
+            if(attachId){
+              try{
+                const db = await openDb();
+                await dbDeleteAttachment(db, attachId);
+              }catch(_){
+                /* attachment deletion failure is non-fatal */
+              }
+            }
+          }
+        );
+      }
+
+      function showConfirm(title, body, onYes){
+        APP.ui.confirmTitle.textContent = title;
+        APP.ui.confirmBody.textContent = body;
+        APP.ui.btnConfirmYes.onclick = null;
+        APP.ui.btnConfirmYes.onclick = () => {
+          APP.ui.confirmModal.hide();
+          if(typeof onYes === "function") onYes();
+        };
+        APP.ui.confirmModal.show();
+      }
+
+      async function openAttachmentForEntry(entryId, mode){
+        const entry = APP.state.entries.find(x => x.id === entryId);
+        if(!entry || !entry.attachmentId) return;
+        let db;
+        try{
+          db = await openDb();
+        }catch(_){
+          return;
+        }
+        const rec = await dbGetAttachment(db, entry.attachmentId);
+        if(!rec || !rec.blob) return;
+
+        const blob = rec.blob;
+        const url = URL.createObjectURL(blob);
+
+        if(mode === "download"){
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = rec.name || "document";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 2000);
+          return;
+        }
+
+        window.open(url, "_blank", "noopener,noreferrer");
+        setTimeout(() => URL.revokeObjectURL(url), 30000);
+      }
+
+      async function openAttachmentInEntryModal(mode){
+        const entryId = safeText(APP.ui.entryId.value);
+        if(!entryId){
+          const attachId = safeText(APP.ui.entryAttachmentId.value);
+          if(!attachId) return;
+          const fakeEntry = { id: "temp", attachmentId: attachId };
+          APP.state.entries.push(fakeEntry);
+          await openAttachmentForEntry("temp", mode);
+          APP.state.entries = APP.state.entries.filter(x => x.id !== "temp");
+          return;
+        }
+        await openAttachmentForEntry(entryId, mode);
+      }
+
+      async function removeAttachmentFromEntryModal(){
+        const entryId = safeText(APP.ui.entryId.value);
+        const entry = entryId ? APP.state.entries.find(x => x.id === entryId) : null;
+        const attachId = entry ? safeText(entry.attachmentId) : safeText(APP.ui.entryAttachmentId.value);
+        if(!attachId) return;
+
+        showConfirm("Remove document", "Remove the attached document from this entry? The entry will become Not Certified.",
+          async () => {
+            if(entry){
+              entry.attachmentId = "";
+              entry.attachmentMeta = null;
+              entry.updatedAt = Date.now();
+              saveState();
+              buildTimeline();
+              observeYearHeaders();
+              updateCounters();
+            }
+            try{
+              const db = await openDb();
+              await dbDeleteAttachment(db, attachId);
+            }catch(_){
+              /* non-fatal */
+            }
+            APP.ui.entryAttachmentId.value = "";
+            await refreshDocStatusInEntryModal(entryId);
+          }
+        );
+      }
+
+      function jumpToMostRelevantYear(){
+        const now = new Date();
+        const y = now.getFullYear();
+        const clamped = Math.min(APP.endYear, Math.max(APP.startYear, y));
+        const el = document.getElementById(`year_${clamped}`);
+        if(el) el.scrollIntoView({ behavior:"smooth", block:"start" });
+        setActiveYearInRail(clamped);
+      }
+
+      function exportJson(){
+        const payload = {
+          exportedAt: new Date().toISOString(),
+          schema: "evidence_timeline_state_v1",
+          state: APP.state
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `evidence_timeline_export_${new Date().toISOString().slice(0,19).replaceAll(":","-")}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(()=>URL.revokeObjectURL(url), 2000);
+      }
+
+      async function importJsonFile(file){
+        if(!file) return;
+        let text;
+        try{
+          text = await file.text();
+        }catch(_){
+          return;
+        }
+        let parsed;
+        try{
+          parsed = JSON.parse(text);
+        }catch(_){
+          return;
+        }
+        const st = parsed && parsed.state ? parsed.state : null;
+        if(!st || typeof st !== "object") return;
+
+        const users = Array.isArray(st.users) ? st.users : [];
+        const entries = Array.isArray(st.entries) ? st.entries : [];
+
+        APP.state.users = users.map(u => ({
+          id: safeText(u.id) || uid("user"),
+          first: safeText(u.first),
+          last: safeText(u.last),
+          createdAt: u.createdAt || Date.now(),
+          updatedAt: u.updatedAt || 0
+        }));
+
+        APP.state.entries = entries.map(e => ({
+          id: safeText(e.id) || uid("entry"),
+          personId: safeText(e.personId),
+          personText: safeText(e.personText),
+          place: safeText(e.place),
+          time: safeText(e.time),
+          activity: safeText(e.activity),
+          attachmentId: safeText(e.attachmentId),
+          attachmentMeta: e.attachmentMeta && typeof e.attachmentMeta === "object" ? e.attachmentMeta : null,
+          createdAt: e.createdAt || Date.now(),
+          updatedAt: e.updatedAt || Date.now()
+        })).filter(e => e.time && !Number.isNaN(new Date(e.time).getTime()));
+
+        saveState();
+        buildPersonSelect();
+        buildUsersPanel();
+        buildTimeline();
+        observeYearHeaders();
+        updateCounters();
+      }
+
+      async function resetAllLocal(){
+        showConfirm("Reset local data", "This clears users and timeline entries stored on this device. Documents stored in IndexedDB will also be cleared.",
+          async () => {
+            clearState();
+            saveState();
+            try{
+              const db = await openDb();
+              const tx = db.transaction(APP.dbStore, "readwrite");
+              tx.objectStore(APP.dbStore).clear();
+            }catch(_){
+              /* ignore */
+            }
+            seedIfEmpty();
+            buildPersonSelect();
+            buildUsersPanel();
+            buildTimeline();
+            observeYearHeaders();
+            updateCounters();
+          }
+        );
+      }
+
+      function wireUi(){
+        APP.ui = {
+          pillUsers: document.getElementById("pillUsers"),
+          pillEntries: document.getElementById("pillEntries"),
+          pillCertified: document.getElementById("pillCertified"),
+          btnAddUser: document.getElementById("btnAddUser"),
+          btnAddEntry: document.getElementById("btnAddEntry"),
+          btnReset: document.getElementById("btnReset"),
+          searchBox: document.getElementById("searchBox"),
+          filterCertified: document.getElementById("filterCertified"),
+          yearRail: document.getElementById("yearRail"),
+          btnToday: document.getElementById("btnToday"),
+          usersList: document.getElementById("usersList"),
+          timelineContainer: document.getElementById("timelineContainer"),
+          btnExport: document.getElementById("btnExport"),
+          importFile: document.getElementById("importFile"),
+
+          userModalEl: document.getElementById("userModal"),
+          userModal: new bootstrap.Modal(document.getElementById("userModal")),
+          userModalTitle: document.getElementById("userModalTitle"),
+          userId: document.getElementById("userId"),
+          userFirst: document.getElementById("userFirst"),
+          userLast: document.getElementById("userLast"),
+          btnSaveUser: document.getElementById("btnSaveUser"),
+
+          entryModalEl: document.getElementById("entryModal"),
+          entryModal: new bootstrap.Modal(document.getElementById("entryModal")),
+          entryModalTitle: document.getElementById("entryModalTitle"),
+          entryId: document.getElementById("entryId"),
+          entryAttachmentId: document.getElementById("entryAttachmentId"),
+          entryPersonSelect: document.getElementById("entryPersonSelect"),
+          btnQuickAddUser: document.getElementById("btnQuickAddUser"),
+          entryPersonText: document.getElementById("entryPersonText"),
+          entryPlace: document.getElementById("entryPlace"),
+          entryTime: document.getElementById("entryTime"),
+          entryActivity: document.getElementById("entryActivity"),
+          entryDoc: document.getElementById("entryDoc"),
+          docStatus: document.getElementById("docStatus"),
+          btnOpenDoc: document.getElementById("btnOpenDoc"),
+          btnDownloadDoc: document.getElementById("btnDownloadDoc"),
+          btnRemoveDoc: document.getElementById("btnRemoveDoc"),
+          entryError: document.getElementById("entryError"),
+          btnSaveEntry: document.getElementById("btnSaveEntry"),
+
+          confirmModal: new bootstrap.Modal(document.getElementById("confirmModal")),
+          confirmTitle: document.getElementById("confirmTitle"),
+          confirmBody: document.getElementById("confirmBody"),
+          btnConfirmYes: document.getElementById("btnConfirmYes")
+        };
+
+        APP.ui.btnAddUser.addEventListener("click", () => openUserModal(null));
+        APP.ui.btnAddEntry.addEventListener("click", () => openEntryModal(null));
+        APP.ui.btnSaveUser.addEventListener("click", saveUserFromModal);
+        APP.ui.btnSaveEntry.addEventListener("click", saveEntryFromModal);
+        APP.ui.btnQuickAddUser.addEventListener("click", () => openUserModal(null));
+        APP.ui.btnReset.addEventListener("click", resetAllLocal);
+
+        APP.ui.searchBox.addEventListener("input", () => { buildTimeline(); observeYearHeaders(); });
+        APP.ui.filterCertified.addEventListener("change", () => { buildTimeline(); observeYearHeaders(); });
+
+        APP.ui.btnToday.addEventListener("click", jumpToMostRelevantYear);
+
+        APP.ui.btnOpenDoc.addEventListener("click", () => openAttachmentInEntryModal("open"));
+        APP.ui.btnDownloadDoc.addEventListener("click", () => openAttachmentInEntryModal("download"));
+        APP.ui.btnRemoveDoc.addEventListener("click", () => removeAttachmentFromEntryModal());
+
+        APP.ui.entryPersonSelect.addEventListener("change", () => {
+          const v = safeText(APP.ui.entryPersonSelect.value);
+          if(v) APP.ui.entryPersonText.value = "";
+        });
+
+        APP.ui.entryDoc.addEventListener("change", () => {
+          const f = APP.ui.entryDoc.files && APP.ui.entryDoc.files[0] ? APP.ui.entryDoc.files[0] : null;
+          if(!f) return;
+          APP.ui.docStatus.textContent = `Selected to upload: ${f.name} (${f.type || "unknown"}, ${f.size} bytes)`;
+        });
+
+        APP.ui.btnExport.addEventListener("click", exportJson);
+        APP.ui.importFile.addEventListener("change", (e) => importJsonFile(e.target.files && e.target.files[0] ? e.target.files[0] : null));
+      }
+
+      function boot(){
+        wireUi();
+        const loaded = loadState();
+        if(!loaded) saveState();
+        seedIfEmpty();
+        buildYearRail();
+        buildPersonSelect();
+        buildUsersPanel();
+        buildTimeline();
+        observeYearHeaders();
+        updateCounters();
+      }
+
+      document.addEventListener("DOMContentLoaded", boot);
+    })();
+ </script>
+</body>
+</html>
