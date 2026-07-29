@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OKTAVE — Prompt Forge · ChatGPT Query Builder</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous" />
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css" rel="stylesheet" crossorigin="anonymous" />
+<link href="assets/css/site.css" rel="stylesheet" />
+<style>
+  .forge{ display:grid; grid-template-columns:1fr 2px 1fr; min-height:calc(100svh - var(--nav-h));
+    align-items:stretch; }
+  .forge .divider{ background:repeating-linear-gradient(var(--ink) 0 8px, var(--line-3) 8px 16px);
+    position:relative; }
+  .forge .divider::before{ content:""; position:absolute; inset:0; box-shadow:0 0 24px rgba(245,166,35,.15); }
+  .pane{ padding:clamp(18px,3vw,42px); display:flex; flex-direction:column; }
+  .pane textarea, .pane .out{ flex:1; width:100%; resize:none; background:rgba(0,0,0,.35);
+    border:1px solid var(--line); border-radius:16px; color:var(--tan-bright); padding:18px;
+    font-family:var(--f-mono); font-size:1rem; line-height:1.6; }
+  .pane textarea:focus{ outline:none; border-color:var(--line-3); box-shadow:0 0 0 4px rgba(245,166,35,.08); }
+  .pane .out{ overflow:auto; white-space:pre-wrap; word-break:break-all; cursor:text; }
+  .pane .out a{ color:var(--sunburst); }
+  .pane .out.copied{ animation:flash .5s var(--ease-silk); }
+  @keyframes flash{ 0%{ border-color:var(--sunburst);} 100%{ border-color:var(--line);} }
+  @media (max-width:820px){ .forge{ grid-template-columns:1fr; }
+    .forge .divider{ height:2px; background:repeating-linear-gradient(90deg,var(--ink) 0 8px,var(--line-3) 8px 16px);} }
+</style>
+</head>
+<body data-page="converter">
+<main>
+  <section class="section" style="padding-block:clamp(40px,6vw,70px) 0">
+    <div class="container-x text-center reveal in">
+      <div class="sec-index mb-2">TOOL 02 — PROMPT FORGE</div>
+      <h1 style="font-size:clamp(2rem,6vw,3.6rem)">Left is what you think.<br><span class="text-sun">Right is what you paste.</span></h1>
+      <p class="mx-auto mt-3" style="max-width:640px;color:var(--tan-soft)">
+        One regular expression strips every <span class="mono">%20</span>, dot, apostrophe and stray character —
+        leaving only lowercase words joined by <span class="text-hi">+</span>, wrapped in a ready ChatGPT link.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="forge wire" style="margin:clamp(20px,4vw,50px);border-radius:22px">
+      <!-- LEFT : raw input -->
+      <div class="pane">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span class="eyebrow">Raw · left side</span>
+          <span class="mono" style="font-size:.72rem;color:var(--tan-soft)"><span id="cin">0</span> chars in</span>
+        </div>
+        <textarea id="src" placeholder="Paste anything… messy URLs, %20 encoded strings, He said &quot;don't.&quot; Dots... commas, WeIrD-Casing — all of it."></textarea>
+        <div class="d-flex gap-2 mt-3">
+          <button class="btn-ghost" id="clr"><i class="fa-solid fa-eraser"></i> Clear</button>
+          <button class="btn-ghost" id="demo"><i class="fa-solid fa-flask"></i> Demo</button>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- RIGHT : forged query -->
+      <div class="pane">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span class="eyebrow">Forged · right side</span>
+          <span class="mono" style="font-size:.72rem;color:var(--tan-soft)"><span id="cw">0</span> words</span>
+        </div>
+        <div class="out" id="out" title="Click to copy"></div>
+        <div class="d-flex gap-2 mt-3">
+          <button class="btn-wire solid" id="copy" data-magnet><i class="fa-solid fa-copy"></i> Copy link</button>
+          <a class="btn-ghost" id="open" href="#" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container-x pb-5">
+      <div class="wire p-4 reveal">
+        <div class="eyebrow mb-2">The one pass</div>
+        <pre class="mono mb-0" style="color:var(--tan-soft);overflow:auto;font-size:.82rem"><code>const forge = raw =&gt;
+  BASE + decodeURIComponent(raw)      <span style="color:var(--sunburst)">// unwrap %20 &amp; friends</span>
+    .toLowerCase()                    <span style="color:var(--sunburst)">// no camelCase, ever</span>
+    .replace(/[^a-z0-9]+/g, ' ')      <span style="color:var(--sunburst)">// kill dots, apostrophes, every non-word char</span>
+    .trim()
+    .split(/\s+/).filter(Boolean)
+    .join('+');                       <span style="color:var(--sunburst)">// words, joined by plus signs</span></code></pre>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="assets/js/site.js"></script>
+<script>
+/* ChatGPT query base. www.chatgpt.com resolves to chatgpt.com. */
+const BASE = "https://chatgpt.com/?q=";
+
+/* ---- the single self-assigning regex pass ---- */
+const forge = raw => {
+  let s = raw || "";
+  try { s = decodeURIComponent(s.replace(/\+/g, " ")); } catch (e) { /* keep raw on malformed % */ }
+  s = s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const words = s ? s.split(/\s+/).filter(Boolean) : [];
+  return { url: BASE + words.join("+"), words };
+};
+
+const src = document.getElementById('src');
+const out = document.getElementById('out');
+const openA = document.getElementById('open');
+
+function run(){
+  const { url, words } = forge(src.value);
+  out.innerHTML = words.length
+    ? `<a href="${url}" target="_blank" rel="noopener">${url}</a>`
+    : `<span style="color:var(--tan-soft)">${BASE}</span>`;
+  openA.href = url;
+  document.getElementById('cin').textContent = src.value.length;
+  document.getElementById('cw').textContent = words.length;
+}
+src.addEventListener('input', run);
+
+document.getElementById('clr').addEventListener('click', ()=>{ src.value=''; run(); src.focus(); });
+document.getElementById('demo').addEventListener('click', ()=>{
+  src.value = 'https://example.com/search?q=Late%20Night%20OKTAVE%27s%20set...  "House &amp; Techno"  --  Vol.3';
+  run();
+});
+
+function copy(){
+  const { url, words } = forge(src.value);
+  if(!words.length) return;
+  navigator.clipboard.writeText(url).then(()=>{
+    out.classList.add('copied'); setTimeout(()=>out.classList.remove('copied'),500);
+    const b=document.getElementById('copy'); const h=b.innerHTML;
+    b.innerHTML='<i class="fa-solid fa-check"></i> Copied'; setTimeout(()=>b.innerHTML=h,1200);
+  });
+}
+document.getElementById('copy').addEventListener('click', copy);
+out.addEventListener('click', copy);
+
+run();
+</script>
+</body>
+</html>

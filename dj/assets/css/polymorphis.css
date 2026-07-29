@@ -1,0 +1,78 @@
+/* =========================================================
+   polymorphism.css
+   ASCII theory of polymorphism — a CSS-wide token alphabet.
+   Every glyph, digit, symbol and wide-keyword as a custom
+   property, so values can be composed literally from :root.
+   Loaded ahead of site.css; purely additive, overrides nothing.
+   ========================================================= */
+:root{
+  /* =========================================================
+     CSS-WIDE ALPHABET · UPPER
+     ========================================================= */
+  --A:A;--B:B;--C:C;--D:D;--E:E;--F:F;--G:G;--H:H;--I:I;--J:J;--K:K;--L:L;--M:M;
+  --N:N;--O:O;--P:P;--Q:Q;--R:R;--S:S;--T:T;--U:U;--V:V;--W:W;--X:X;--Y:Y;--Z:Z;
+
+  /* =========================================================
+     CSS-WIDE ALPHABET · LOWER
+     ========================================================= */
+  --a:a;--b:b;--c:c;--d:d;--e:e;--f:f;--g:g;--h:h;--i:i;--j:j;--k:k;--l:l;--m:m;
+  --n:n;--o:o;--p:p;--q:q;--r:r;--s:s;--t:t;--u:u;--v:v;--w:w;--x:x;--y:y;--z:z;
+
+  /* =========================================================
+     NUMBERS
+     ========================================================= */
+  --n1:1;--n2:2;--n3:3;--n4:4;--n5:5;--n6:6;--n7:7;--n8:8;--n9:9;--n0:0;
+
+  /* =========================================================
+     SYMBOL CHARACTERS (as string tokens, for content:)
+     ========================================================= */
+  --symbol-space:" ";        --symbol-exclamation:"!";   --symbol-double-quote:"\"";
+  --symbol-hash:"#";         --symbol-dollar:"$";        --symbol-percent:"%";
+  --symbol-ampersand:"&";    --symbol-apostrophe:"'";    --symbol-left-parenthesis:"(";
+  --symbol-right-parenthesis:")"; --symbol-asterisk:"*"; --symbol-plus:"+";
+  --symbol-comma:",";        --symbol-hyphen:"-";        --symbol-period:".";
+  --symbol-forward-slash:"/";--symbol-colon:":";         --symbol-semicolon:";";
+  --symbol-less-than:"<";    --symbol-equals:"=";        --symbol-greater-than:">";
+  --symbol-question:"?";     --symbol-at:"@";            --symbol-left-square-bracket:"[";
+  --symbol-backslash:"\\";   --symbol-right-square-bracket:"]"; --symbol-caret:"^";
+  --symbol-underscore:"_";   --symbol-backtick:"`";      --symbol-left-curly-brace:"{";
+  --symbol-pipe:"|";         --symbol-right-curly-brace:"}"; --symbol-tilde:"~";
+
+  /* =========================================================
+     CSS-WIDE RESERVED KEYWORDS
+     ========================================================= */
+  --keyword-inherit:inherit; --keyword-initial:initial; --keyword-unset:unset;
+  --keyword-revert:revert;   --keyword-revert-layer:revert-layer;
+
+  /* =========================================================
+     COMMON GLOBAL / SYSTEM VALUES
+     ========================================================= */
+  --keyword-auto:auto; --keyword-none:none; --keyword-normal:normal;
+  --keyword-current-color:currentColor; --keyword-transparent:transparent;
+  --keyword-block:block; --keyword-inline:inline; --keyword-inline-block:inline-block;
+  --keyword-flex:flex; --keyword-inline-flex:inline-flex; --keyword-grid:grid;
+  --keyword-inline-grid:inline-grid; --keyword-contents:contents; --keyword-flow-root:flow-root;
+  --keyword-static:static; --keyword-relative:relative; --keyword-absolute:absolute;
+  --keyword-fixed:fixed; --keyword-sticky:sticky; --keyword-visible:visible;
+  --keyword-hidden:hidden; --keyword-collapse:collapse; --keyword-scroll:scroll;
+  --keyword-clip:clip; --keyword-start:start; --keyword-end:end; --keyword-center:center;
+  --keyword-left:left; --keyword-right:right; --keyword-top:top; --keyword-bottom:bottom;
+  --keyword-row:row; --keyword-row-reverse:row-reverse; --keyword-column:column;
+  --keyword-column-reverse:column-reverse; --keyword-wrap:wrap; --keyword-nowrap:nowrap;
+  --keyword-wrap-reverse:wrap-reverse; --keyword-stretch:stretch; --keyword-baseline:baseline;
+  --keyword-space-between:space-between; --keyword-space-around:space-around;
+  --keyword-space-evenly:space-evenly; --keyword-border-box:border-box;
+  --keyword-content-box:content-box; --keyword-pointer:pointer; --keyword-default:default;
+  --keyword-text:text; --keyword-move:move; --keyword-grab:grab; --keyword-grabbing:grabbing;
+  --keyword-not-allowed:not-allowed; --keyword-uppercase:uppercase; --keyword-lowercase:lowercase;
+  --keyword-capitalize:capitalize; --keyword-bold:bold; --keyword-bolder:bolder;
+  --keyword-lighter:lighter; --keyword-italic:italic; --keyword-oblique:oblique;
+  --keyword-solid:solid; --keyword-dashed:dashed; --keyword-dotted:dotted; --keyword-double:double;
+  --keyword-cover:cover; --keyword-contain:contain; --keyword-repeat:repeat;
+  --keyword-no-repeat:no-repeat; --keyword-repeat-x:repeat-x; --keyword-repeat-y:repeat-y;
+  --keyword-running:running; --keyword-paused:paused; --keyword-forwards:forwards;
+  --keyword-backwards:backwards; --keyword-both:both; --keyword-infinite:infinite;
+  --keyword-linear:linear; --keyword-ease:ease; --keyword-ease-in:ease-in;
+  --keyword-ease-out:ease-out; --keyword-ease-in-out:ease-in-out;
+  --keyword-step-start:step-start; --keyword-step-end:step-end;
+}

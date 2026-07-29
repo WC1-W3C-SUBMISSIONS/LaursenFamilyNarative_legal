@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OKTAVE — Producer · DJ · Multi-Instrumentalist</title>
+<meta name="description" content="OKTAVE — a producing DJ who plays every instrument. Black & tan, wireframe, all frequencies." />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous" />
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css" rel="stylesheet" crossorigin="anonymous" />
+<link href="assets/css/site.css" rel="stylesheet" />
+</head>
+<body data-page="index">
+<main>
+
+  <!-- ============ HERO : full video cover block ============ -->
+  <header class="hero">
+    <video class="hero-video" autoplay muted loop playsinline poster="">
+      <source src="https://cdn.coverr.co/videos/coverr-a-dj-mixing-music-1080/1080p.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-fallback"></div>
+    <div class="hero-scrim"></div>
+    <div class="blur-orb" style="width:420px;height:420px;background:var(--sunburst);top:-120px;left:-80px"></div>
+
+    <div class="hero-inner">
+      <div class="eyebrow mb-4 reveal in">One artist · every frequency</div>
+      <h1 class="mb-4">
+        <span class="line"><span>OKTAVE</span></span>
+        <span class="line"><span class="wire-text">PLAYS IT</span></span>
+        <span class="line"><span>ALL</span></span>
+      </h1>
+      <p class="lead mx-auto mb-4" style="max-width:640px;color:var(--tan-soft)">
+        A producing DJ who plays the keys, the strings, the drums and the room.
+        Records it, mixes it, spins it, and codes the whole show live.
+      </p>
+      <div class="d-flex gap-3 justify-content-center flex-wrap">
+        <a href="music.html" class="btn-wire solid" data-magnet><i class="fa-solid fa-play"></i> Hear the record</a>
+        <a href="tour.html" class="btn-wire" data-magnet><i class="fa-solid fa-route"></i> Tour dates</a>
+      </div>
+    </div>
+
+    <div class="scroll-cue"><span>SCROLL</span><span class="bar"></span></div>
+  </header>
+
+  <!-- ============ MARQUEE ============ -->
+  <div class="marquee">
+    <div class="track">
+      <span>HOUSE <i class="fa-solid fa-circle"></i> TECHNO <i class="fa-solid fa-circle"></i> SOUL <i class="fa-solid fa-circle"></i> JAZZ-FUSION <i class="fa-solid fa-circle"></i> AMBIENT <i class="fa-solid fa-circle"></i> BREAKS <i class="fa-solid fa-circle"></i> </span>
+    </div>
+  </div>
+
+  <!-- ============ LATEST RELEASE + waveforms ============ -->
+  <section class="section" id="latest">
+    <div class="container-x">
+      <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 mb-5 reveal">
+        <div>
+          <div class="sec-index mb-2">01 — NOW PLAYING</div>
+          <h2 style="font-size:clamp(2rem,5vw,3.4rem)">Latest transmissions</h2>
+        </div>
+        <a href="music.html" class="btn-ghost">Full discography <i class="fa-solid fa-arrow-right ms-1"></i></a>
+      </div>
+
+      <div class="wire reveal d1" id="trackList">
+        <!-- tracks injected -->
+      </div>
+
+      <div class="text-center mt-4 reveal d2">
+        <button id="toneBtn" class="btn-ghost"><i class="fa-solid fa-wand-magic-sparkles text-sun"></i> Tap a live Tone.js chord</button>
+        <div class="mono mt-2" style="font-size:.72rem;color:var(--tan-soft)">Synth generated in your browser — no files, pure code.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- curvy divider -->
+  <svg class="curve-div" viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,40 C360,120 1080,-40 1440,40" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section" id="about">
+    <div class="container-x">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-6 reveal">
+          <div class="sec-index mb-2">02 — WHO</div>
+          <h2 class="mb-4" style="font-size:clamp(2rem,5vw,3.4rem)">Not a genre.<br><span class="wire-text">A whole spectrum.</span></h2>
+          <p style="color:var(--tan-soft)">OKTAVE started as a kid with a broken keyboard and a cassette 4-track. Twenty years later that curiosity became a studio full of instruments and a booth full of dancefloors.</p>
+          <p style="color:var(--tan-soft)">Every record is played, not pasted — real hands on real strings, then sculpted into club-ready weight. The live set moves between DJ decks, a synth rig, a guitar and a drum pad without ever stopping the groove.</p>
+          <div class="d-flex flex-wrap gap-2 mt-4">
+            <span class="chip"><i class="fa-solid fa-check"></i> 12 instruments</span>
+            <span class="chip"><i class="fa-solid fa-check"></i> 8 studio albums</span>
+            <span class="chip"><i class="fa-solid fa-check"></i> 40 countries</span>
+            <span class="chip"><i class="fa-solid fa-check"></i> 100% live-played</span>
+          </div>
+        </div>
+        <div class="col-lg-6 reveal d2">
+          <div class="wire wire-hover p-2" style="aspect-ratio:4/5">
+            <div style="width:100%;height:100%;border-radius:14px;overflow:hidden;position:relative;background:linear-gradient(160deg,#141210,#0a0a0b)">
+              <div class="blur-orb" style="width:280px;height:280px;background:var(--tan);bottom:-60px;right:-40px"></div>
+              <svg viewBox="0 0 400 500" style="position:absolute;inset:0;width:100%;height:100%" fill="none" stroke="var(--line-3)">
+                <circle cx="200" cy="200" r="120"/><circle cx="200" cy="200" r="80"/>
+                <path d="M40,420 C140,340 260,480 360,400"/><path d="M40,450 C140,370 260,510 360,430"/>
+                <circle cx="200" cy="200" r="6" fill="var(--sunburst)" stroke="none"/>
+              </svg>
+              <div class="mono" style="position:absolute;bottom:16px;left:16px;font-size:.7rem;color:var(--tan-soft)">FIG.02 — signal path</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROCESS ============ -->
+  <section class="section" id="process">
+    <div class="container-x">
+      <div class="sec-index mb-2 reveal">03 — THE PROCESS</div>
+      <h2 class="mb-5 reveal" style="font-size:clamp(2rem,5vw,3.4rem)">From hands to the floor</h2>
+      <div class="row g-4">
+        <div class="col-md-3 col-6 reveal"><div class="wire wire-hover p-4 h-100"><div class="mono text-sun mb-3">01</div><h3 style="font-size:1.15rem">Play</h3><p style="color:var(--tan-soft);font-size:.9rem">Every part performed live on a real instrument.</p></div></div>
+        <div class="col-md-3 col-6 reveal d1"><div class="wire wire-hover p-4 h-100"><div class="mono text-sun mb-3">02</div><h3 style="font-size:1.15rem">Capture</h3><p style="color:var(--tan-soft);font-size:.9rem">Analog warmth into a hybrid studio chain.</p></div></div>
+        <div class="col-md-3 col-6 reveal d2"><div class="wire wire-hover p-4 h-100"><div class="mono text-sun mb-3">03</div><h3 style="font-size:1.15rem">Sculpt</h3><p style="color:var(--tan-soft);font-size:.9rem">Arranged, mixed and weighted for the club.</p></div></div>
+        <div class="col-md-3 col-6 reveal d3"><div class="wire wire-hover p-4 h-100"><div class="mono text-sun mb-3">04</div><h3 style="font-size:1.15rem">Spin</h3><p style="color:var(--tan-soft);font-size:.9rem">Dropped in a live set that never flatlines.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STATS ============ -->
+  <section class="section" id="stats" style="padding-block:clamp(40px,6vw,80px)">
+    <div class="container-x">
+      <div class="wire p-2">
+        <div class="row g-0">
+          <div class="col-6 col-md-3 reveal"><div class="stat" style="border-right:1px solid var(--line-2)"><div class="n" data-count="248">0</div><div class="l">Shows / yr</div></div></div>
+          <div class="col-6 col-md-3 reveal d1"><div class="stat" style="border-right:1px solid var(--line-2)"><div class="n" data-count="92">0</div><div class="l">M streams</div></div></div>
+          <div class="col-6 col-md-3 reveal d2"><div class="stat" style="border-right:1px solid var(--line-2)"><div class="n" data-count="12">0</div><div class="l">Instruments</div></div></div>
+          <div class="col-6 col-md-3 reveal d3"><div class="stat"><div class="n" data-count="40">0</div><div class="l">Countries</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PLAYLISTS / PRESS / MERCH quick grid ============ -->
+  <section class="section" id="playlists">
+    <div class="container-x">
+      <div class="row g-4">
+        <div class="col-lg-4 reveal" id="press">
+          <div class="wire wire-hover p-4 h-100">
+            <div class="sec-index mb-3">04 — PRESS</div>
+            <blockquote class="mb-3" style="font-size:1.15rem;color:var(--tan-bright)">“The rare producer who can play the whole band and still read the room.”</blockquote>
+            <div class="mono" style="font-size:.75rem;color:var(--tan-soft)">— RESIDENT ADVISOR</div>
+          </div>
+        </div>
+        <div class="col-lg-4 reveal d1">
+          <div class="wire wire-hover p-4 h-100">
+            <div class="sec-index mb-3">05 — PLAYLIST</div>
+            <h3 style="font-size:1.3rem" class="mb-3">Late Night Oktave</h3>
+            <div id="miniList"></div>
+          </div>
+        </div>
+        <div class="col-lg-4 reveal d2" id="merch">
+          <div class="wire wire-hover p-4 h-100 d-flex flex-column">
+            <div class="sec-index mb-3">06 — MERCH</div>
+            <h3 style="font-size:1.3rem" class="mb-2">Wireframe capsule</h3>
+            <p style="color:var(--tan-soft);font-size:.9rem">Black & tan tees, tote, and a limited translucent vinyl.</p>
+            <a href="#" class="btn-wire mt-auto align-self-start" data-magnet><i class="fa-solid fa-bag-shopping"></i> Shop</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TOOLS teaser (editor / converter / emulator / analytics) ============ -->
+  <section class="section" id="story">
+    <div class="container-x">
+      <div class="sec-index mb-2 reveal">07 — THE LAB</div>
+      <h2 class="mb-5 reveal" style="font-size:clamp(2rem,5vw,3.4rem)">Tools I built for the show</h2>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3 reveal"><a href="editor.html" class="wire wire-hover p-4 h-100 d-block"><i class="fa-solid fa-code fa-2x text-sun mb-3"></i><h3 style="font-size:1.15rem">Live Code Lab</h3><p style="color:var(--tan-soft);font-size:.88rem">A CodePen-style editor with 10 layouts, saved locally.</p></a></div>
+        <div class="col-md-6 col-lg-3 reveal d1"><a href="converter.html" class="wire wire-hover p-4 h-100 d-block"><i class="fa-solid fa-wand-magic-sparkles fa-2x text-sun mb-3"></i><h3 style="font-size:1.15rem">Prompt Forge</h3><p style="color:var(--tan-soft);font-size:.88rem">Type on the left, get a clean ChatGPT query on the right.</p></a></div>
+        <div class="col-md-6 col-lg-3 reveal d2"><a href="emulator.html" class="wire wire-hover p-4 h-100 d-block"><i class="fa-solid fa-gamepad fa-2x text-sun mb-3"></i><h3 style="font-size:1.15rem">Retro Arcade</h3><p style="color:var(--tan-soft);font-size:.88rem">SNES · NES · N64 · PS1 · Atari, right in the browser.</p></a></div>
+        <div class="col-md-6 col-lg-3 reveal d3"><a href="analytics.html" class="wire wire-hover p-4 h-100 d-block"><i class="fa-solid fa-chart-line fa-2x text-sun mb-3"></i><h3 style="font-size:1.15rem">Analytics Deck</h3><p style="color:var(--tan-soft);font-size:.88rem">A live dashboard consuming the numbers behind the noise.</p></a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="section text-center">
+    <div class="container-x reveal">
+      <div class="eyebrow mb-3">Ready when you are</div>
+      <h2 style="font-size:clamp(2.4rem,7vw,5rem)" class="mb-4">Let’s make the room<br><span class="text-sun">move.</span></h2>
+      <a href="contact.html" class="btn-wire solid" data-magnet><i class="fa-solid fa-paper-plane"></i> Book OKTAVE</a>
+    </div>
+  </section>
+
+</main>
+
+<!-- Audio libraries -->
+<script src="https://cdn.jsdelivr.net/npm/wavesurfer.js@7.8.6/dist/wavesurfer.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/howler@2.2.4/dist/howler.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tone@14.8.49/build/Tone.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+/* ---- Data ---- */
+const TRACKS = [
+  { t:"Tan Static",       g:"House",       len:"5:42" },
+  { t:"Room With No Roof",g:"Jazz-Fusion", len:"6:18" },
+  { t:"Blueprint (feat. Mira)", g:"Soul", len:"4:07" },
+  { t:"Analog Sunburst",  g:"Techno",      len:"7:31" },
+  { t:"Hands / Strings",  g:"Ambient",     len:"3:55" },
+];
+
+/* Build a stable pseudo-waveform per track so WaveSurfer draws even offline */
+function fakePeaks(seed, n=180){
+  const a=[]; let x=seed*997;
+  for(let i=0;i<n;i++){ x=(x*16807)%2147483647; const v=(x/2147483647); a.push(0.15+Math.abs(Math.sin(i/7))*0.55*v+0.2*v); }
+  return a;
+}
+
+const list = document.getElementById('trackList');
+const wavesurfers = [];
+let current = null;
+
+TRACKS.forEach((tr,i)=>{
+  const row = document.createElement('div');
+  row.className='track-row';
+  row.innerHTML = `
+    <button class="track-play" data-i="${i}" aria-label="Play"><i class="fa-solid fa-play"></i></button>
+    <div>
+      <div style="color:var(--tan-bright);font-weight:600">${tr.t}</div>
+      <div class="wavebox" id="wave${i}"></div>
+    </div>
+    <div class="text-end">
+      <span class="chip">${tr.g}</span>
+      <div class="mono mt-1" style="font-size:.72rem;color:var(--tan-soft)">${tr.len}</div>
+    </div>`;
+  list.appendChild(row);
+
+  const ws = WaveSurfer.create({
+    container:'#wave'+i, height:56, waveColor:'rgba(203,179,137,.35)',
+    progressColor:'#f5a623', cursorColor:'transparent', barWidth:2, barGap:2, barRadius:3,
+    interact:true, peaks:[fakePeaks(i+3)], duration:parseInt(tr.len)*60+ (+tr.len.split(':')[1]||0)
+  });
+  wavesurfers.push(ws);
+});
+
+/* Since we have no real audio files, drive playback visually with a Howler-tick + WaveSurfer seek.
+   (Swap peaks->url with real mp3s to go fully live.) */
+document.querySelectorAll('.track-play').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const i=+btn.dataset.i, ws=wavesurfers[i], ic=btn.querySelector('i');
+    if(current!=null && current!==i){
+      wavesurfers[current].stop();
+      const pb=document.querySelector(`.track-play[data-i="${current}"] i`); pb.className='fa-solid fa-play';
+    }
+    if(ws.isPlaying()){ ws.pause(); ic.className='fa-solid fa-play'; }
+    else{ ws.play().catch(()=>{}); ic.className='fa-solid fa-pause'; current=i;
+      // fallback progress animation if no decodable audio
+      if(!ws.getDuration()||isNaN(ws.getDuration())){ animateProgress(ws,ic,btn); }
+    }
+  });
+});
+function animateProgress(ws,ic,btn){
+  let p=ws.getCurrentTime? (ws.getScroll?0:0):0, t=0;
+  const dur=6; const id=setInterval(()=>{ t+=.08; ws.setTime? ws.setTime(t):null;
+    try{ws.seekTo(Math.min(t/dur,1));}catch(e){}
+    if(t>=dur){ clearInterval(id); ic.className='fa-solid fa-play'; try{ws.seekTo(0);}catch(e){} } },80);
+}
+
+/* Mini playlist */
+const mini=document.getElementById('miniList');
+TRACKS.slice(0,4).forEach((tr,i)=>{
+  const r=document.createElement('div');
+  r.className='d-flex justify-content-between py-2';
+  r.style.borderBottom='1px solid var(--line-2)';
+  r.innerHTML=`<span style="font-size:.9rem">${i+1}. ${tr.t}</span><span class="mono" style="font-size:.72rem;color:var(--tan-soft)">${tr.len}</span>`;
+  mini.appendChild(r);
+});
+
+/* Tone.js live chord */
+let synth;
+document.getElementById('toneBtn').addEventListener('click',async ()=>{
+  await Tone.start();
+  synth = synth || new Tone.PolySynth(Tone.Synth).toDestination();
+  synth.set({oscillator:{type:'fatsawtooth'}, envelope:{attack:.02,release:1.4}});
+  const chords=[["C4","E4","G4","B4"],["A3","C4","E4","G4"],["F3","A3","C4","E4"],["G3","B3","D4","F4"]];
+  const c=chords[Math.floor(Math.random()*chords.length)];
+  synth.triggerAttackRelease(c,"2n");
+});
+
+/* Count-up stats */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting) return; const el=e.target, to=+el.dataset.count; let n=0;
+  const step=Math.max(1,Math.round(to/60)); const id=setInterval(()=>{ n+=step; if(n>=to){n=to;clearInterval(id);} el.textContent=n; },26);
+  io.unobserve(el);
+}),{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el=>io.observe(el));
+
+/* Hide broken hero video -> fallback already behind it */
+const hv=document.querySelector('.hero-video');
+hv.addEventListener('error',()=>hv.style.display='none');
+</script>
+</body>
+</html>
