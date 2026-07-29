@@ -75,4 +75,28 @@
   --keyword-linear:linear; --keyword-ease:ease; --keyword-ease-in:ease-in;
   --keyword-ease-out:ease-out; --keyword-ease-in-out:ease-in-out;
   --keyword-step-start:step-start; --keyword-step-end:step-end;
+
+  /* =========================================================
+     NUMERIC GLYPH STRINGS  (quoted twins — safe inside content:)
+     The tokens --n0..--n9 above stay UNQUOTED so they stay usable
+     as real numbers in calc(). These are their string twins, the
+     only form CSS will accept in a content: value. One literal,
+     one home: the digit seven is written exactly once — right here.
+     ========================================================= */
+  --glyph-0:"0"; --glyph-1:"1"; --glyph-2:"2"; --glyph-3:"3"; --glyph-4:"4";
+  --glyph-5:"5"; --glyph-6:"6"; --glyph-7:"7"; --glyph-8:"8"; --glyph-9:"9";
+  --glyph-A:"A"; --glyph-B:"B"; --glyph-C:"C"; --glyph-D:"D"; --glyph-E:"E"; --glyph-F:"F";
+
+  /* =========================================================
+     CURRENCY  (money can't render a mark it never declared)
+     ========================================================= */
+  --symbol-cent:"\A2"; --symbol-euro:"\20AC"; --symbol-pound:"\A3"; --symbol-yen:"\A5";
+
+  /* =========================================================
+     FRACTIONS  (decimal placement, made visible)
+     ========================================================= */
+  --symbol-fraction-slash:"\2044";
+  --frac-eighth:"\215B"; --frac-quarter:"\BC"; --frac-three-eighths:"\215C";
+  --frac-half:"\BD"; --frac-five-eighths:"\215D"; --frac-three-quarters:"\BE";
+  --frac-seven-eighths:"\215E"; --frac-third:"\2153"; --frac-two-thirds:"\2154";
 }

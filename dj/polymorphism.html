@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OKTAVE — Polymorphism · The Root Number Engine</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous" />
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css" rel="stylesheet" crossorigin="anonymous" />
+<!-- polymorphism.css MUST load first: it declares every literal this page is allowed to use -->
+<link href="assets/css/polymorphis.css" rel="stylesheet" />
+<link href="assets/css/site.css" rel="stylesheet" />
+<style>
+  .poly{ max-width:1080px; margin-inline:auto; }
+
+  /* The engine console */
+  .engine{ border:1px solid var(--line); border-radius:22px; background:var(--ink-2);
+    padding:clamp(18px,3vw,34px); }
+  .infield{ display:flex; align-items:center; gap:.8rem; flex-wrap:wrap;
+    border:1px solid var(--line-2); border-radius:14px; padding:.7rem 1rem; background:rgba(0,0,0,.35); }
+  .infield label{ font-family:var(--f-mono); font-size:.7rem; letter-spacing:.28em; text-transform:uppercase;
+    color:var(--tan-soft); }
+  .infield input{ flex:1; min-width:180px; background:none; border:none; outline:none;
+    color:var(--tan-bright); font-family:var(--f-mono); font-size:1.5rem; letter-spacing:.02em; }
+  .infield input::-webkit-outer-spin-button,.infield input::-webkit-inner-spin-button{ -webkit-appearance:none; margin:0; }
+  .presets{ display:flex; gap:.4rem; flex-wrap:wrap; margin-top:.9rem; }
+  .presets button{ font-family:var(--f-mono); font-size:.72rem; color:var(--tan-soft);
+    border:1px solid var(--line-2); background:none; border-radius:999px; padding:.28rem .8rem; cursor:pointer;
+    transition:all .3s var(--ease-silk); }
+  .presets button:hover{ color:var(--tan-bright); border-color:var(--line-3); }
+
+  /* Type rows — each result is a pseudo-element composed only of var(--…) tokens */
+  .types{ display:grid; gap:.7rem; margin-top:1.6rem; }
+  .type{ display:grid; grid-template-columns:132px 1fr; align-items:center; gap:1rem;
+    border:1px solid var(--line-2); border-radius:14px; padding:1rem 1.2rem;
+    background:linear-gradient(90deg, rgba(245,166,35,.03), transparent 60%);
+    transition:border-color .35s var(--ease-silk); }
+  .type:hover{ border-color:var(--line); }
+  .type .tag{ font-family:var(--f-mono); font-size:.66rem; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--sunburst); }
+  .type .tag small{ display:block; color:var(--tan-soft); letter-spacing:.04em; text-transform:none;
+    font-size:.66rem; margin-top:.25rem; opacity:.8; }
+  /* THE TRICK: the number itself is 100% pseudo-content, built from :root tokens */
+  .readout{ font-family:var(--f-mono); font-size:clamp(1.3rem,3.4vw,2.1rem); color:var(--tan-bright);
+    letter-spacing:.06em; overflow:auto; white-space:nowrap; }
+  .readout::after{ content:var(--render, ""); }
+  .type.err .readout{ color:var(--sunburst-2); }
+  .type.err .readout::after{ content:var(--render, "\2014"); }
+
+  /* Proof drawer */
+  .proof{ margin-top:1.6rem; border:1px dashed var(--line-3); border-radius:16px;
+    padding:1.1rem 1.3rem; background:rgba(0,0,0,.28); }
+  .proof .eyebrow{ margin-bottom:.6rem; }
+  .proof code{ font-family:var(--f-mono); font-size:.82rem; color:var(--tan-soft); line-height:1.8;
+    word-break:break-word; }
+  .proof code .ref{ color:var(--tan-bright); }
+  .proof .rule{ color:var(--sunburst); }
+
+  /* Token wall */
+  .wall{ display:flex; flex-wrap:wrap; gap:.4rem; }
+  .tok{ font-family:var(--f-mono); font-size:.74rem; color:var(--tan-soft);
+    border:1px solid var(--line-2); border-radius:8px; padding:.3rem .55rem; }
+  .tok b{ color:var(--tan-bright); font-weight:500; }
+</style>
+</head>
+<body data-page="polymorphism">
+<main>
+  <section class="section" style="padding-block:clamp(40px,6vw,80px) clamp(20px,3vw,34px)">
+    <div class="poly text-center reveal in">
+      <div class="sec-index mb-2">DECK 05 — POLYMORPHISM</div>
+      <h1 style="font-size:clamp(2rem,6vw,3.6rem)">No literal leaves<br><span class="text-sun">the root.</span></h1>
+      <p class="mx-auto mt-3" style="max-width:680px;color:var(--tan-soft)">
+        An ASCII theory of polymorphism: every glyph, digit and mark is declared
+        <b class="text-hi">once</b> in <span class="mono">:root</span>. The math runs here, client-side —
+        then the answer is <em>spelled</em> back out of nothing but <span class="mono">var(--…)</span> tokens.
+        Money keeps its two decimals, fractions stay rational, and the console never writes a bare number.
+      </p>
+    </div>
+  </section>
+
+  <section style="padding-inline:clamp(16px,4vw,50px)">
+    <div class="poly">
+      <div class="engine reveal">
+        <div class="infield">
+          <label for="val">Value</label>
+          <input id="val" type="number" step="any" inputmode="decimal" value="74000" />
+          <span class="mono" style="font-size:.72rem;color:var(--tan-soft)">math &rarr; tokens</span>
+        </div>
+        <div class="presets">
+          <button data-v="74000">74,000</button>
+          <button data-v="1234.56">1234.56</button>
+          <button data-v="0.75">0.75</button>
+          <button data-v="255">255 · 8-bit max</button>
+          <button data-v="3.14159">3.14159</button>
+          <button data-v="-42.5">-42.5</button>
+        </div>
+
+        <div class="types" id="types">
+          <div class="type" data-t="int">
+            <div class="tag">Integer<small>base-10 · grouped</small></div>
+            <div class="readout" id="r-int"></div>
+          </div>
+          <div class="type" data-t="money">
+            <div class="tag">Money<small>fixed 2 · decimal placement</small></div>
+            <div class="readout" id="r-money"></div>
+          </div>
+          <div class="type" data-t="frac">
+            <div class="tag">Fraction<small>reduced · rational</small></div>
+            <div class="readout" id="r-frac"></div>
+          </div>
+          <div class="type" data-t="hex">
+            <div class="tag">Hex<small>base-16 · A&ndash;F</small></div>
+            <div class="readout" id="r-hex"></div>
+          </div>
+          <div class="type" data-t="bin">
+            <div class="tag">IBM 8-bit<small>byte series · padded</small></div>
+            <div class="readout" id="r-bin"></div>
+          </div>
+        </div>
+
+        <div class="proof">
+          <div class="eyebrow">Proof — the money row is only references</div>
+          <code id="proof"></code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-block:clamp(46px,7vw,90px)">
+    <div class="poly">
+      <div class="eyebrow mb-3 reveal">The rule</div>
+      <div class="row g-3">
+        <div class="col-md-4 reveal">
+          <div class="wire p-4 h-100">
+            <div class="mono text-hi mb-2" style="font-size:.8rem">01 · declare once</div>
+            <p style="color:var(--tan-soft);margin:0">Each digit, mark and letter lives at a single address in
+              <span class="mono">:root</span>. Change the seven there, it changes everywhere.</p>
+          </div>
+        </div>
+        <div class="col-md-4 reveal">
+          <div class="wire p-4 h-100">
+            <div class="mono text-hi mb-2" style="font-size:.8rem">02 · compute here</div>
+            <p style="color:var(--tan-soft);margin:0">Grouping, fixed decimals, fraction reduction, base
+              conversion — plain client-side math, no libraries.</p>
+          </div>
+        </div>
+        <div class="col-md-4 reveal">
+          <div class="wire p-4 h-100">
+            <div class="mono text-hi mb-2" style="font-size:.8rem">03 · spell in tokens</div>
+            <p style="color:var(--tan-soft);margin:0">The result is emitted as a chain of
+              <span class="mono">var(--…)</span> and dropped into <span class="mono">content:</span>. Zero literals
+              in the output.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="eyebrow mb-3 mt-5 reveal">Live token map used by this console</div>
+      <div class="wall reveal" id="wall"></div>
+    </div>
+  </section>
+</main>
+
+<script src="assets/js/site.js"></script>
+<script>
+/* =========================================================
+   Every character this console can print maps to a token
+   that is declared once in polymorphis.css. If a character
+   has no root token, we refuse to render it — that is the
+   whole discipline: nothing prints unless the root allows it.
+   ========================================================= */
+const TOK = {
+  "0":"--glyph-0","1":"--glyph-1","2":"--glyph-2","3":"--glyph-3","4":"--glyph-4",
+  "5":"--glyph-5","6":"--glyph-6","7":"--glyph-7","8":"--glyph-8","9":"--glyph-9",
+  "A":"--glyph-A","B":"--glyph-B","C":"--glyph-C","D":"--glyph-D","E":"--glyph-E","F":"--glyph-F",
+  ".":"--symbol-period", ",":"--symbol-comma", "$":"--symbol-dollar",
+  "-":"--symbol-hyphen", " ":"--symbol-space", "/":"--symbol-fraction-slash"
+};
+
+/* string -> a chain of var() references (never the literal itself) */
+function toRefs(str){
+  return [...str].map(ch=>{
+    const t = TOK[ch];
+    if(!t) throw new Error('no root token for "'+ch+'"');
+    return "var("+t+")";
+  }).join(" ");
+}
+
+/* ---- math helpers (this is the "calculating on this end") ---- */
+function group(intDigits){ return intDigits.replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a||1; }
+
+function asInteger(v){
+  const s = group(String(Math.trunc(Math.abs(v))));
+  return (v<0 ? "-" : "") + s;
+}
+function asMoney(v){
+  const fixed = Math.abs(v).toFixed(2);            // fixed 2 — money's decimal placement
+  const [i, dec] = fixed.split(".");
+  return (v<0 ? "-" : "") + "$" + group(i) + "." + dec;
+}
+function asFraction(v){
+  const neg = v<0; v = Math.abs(v);
+  const whole = Math.floor(v);
+  let frac = v - whole;
+  if(frac < 1e-9) return (neg?"-":"") + whole;
+  let bestN=1, bestD=1, bestErr=Infinity;
+  for(let d=1; d<=64; d++){                          // denominators money & music actually use
+    const n = Math.round(frac*d);
+    const err = Math.abs(frac - n/d);
+    if(err < bestErr - 1e-12){ bestErr=err; bestN=n; bestD=d; if(err < 1e-9) break; }
+  }
+  const g = gcd(bestN, bestD); bestN/=g; bestD/=g;
+  const head = (neg?"-":"") + (whole ? whole + " " : "");
+  return head + bestN + "/" + bestD;
+}
+function asHex(v){
+  return Math.trunc(Math.abs(v)).toString(16).toUpperCase();
+}
+function asBinary(v){
+  let bits = Math.trunc(Math.abs(v)).toString(2);
+  const bytes = Math.max(1, Math.ceil(bits.length/8));
+  bits = bits.padStart(bytes*8, "0");               // the IBM 8-bit series
+  return bits.match(/.{8}/g).join(" ");
+}
+
+/* paint a readout purely through the root */
+function paint(id, str){
+  const box = document.getElementById(id);
+  const row = box.closest(".type");
+  try{
+    box.style.setProperty("--render", toRefs(str));
+    row.classList.remove("err");
+  }catch(e){
+    box.style.removeProperty("--render");
+    row.classList.add("err");
+  }
+}
+
+const proofEl = document.getElementById("proof");
+function showProof(str){
+  const refs = [...str].map(ch=>{
+    const t = TOK[ch];
+    return t ? '<span class="ref">var('+t+')</span>' : '<span style="color:var(--sunburst-2)">?</span>';
+  }).join(" ");
+  proofEl.innerHTML = '<span class="rule">content:</span> ' + refs + ' <span class="rule">;</span>';
+}
+
+const input = document.getElementById("val");
+function render(){
+  const v = parseFloat(input.value);
+  if(!isFinite(v)){
+    ["r-int","r-money","r-frac","r-hex","r-bin"].forEach(id=>{
+      document.getElementById(id).style.removeProperty("--render");
+      document.getElementById(id).closest(".type").classList.add("err");
+    });
+    proofEl.textContent = "awaiting a number…";
+    return;
+  }
+  const money = asMoney(v);
+  paint("r-int",   asInteger(v));
+  paint("r-money", money);
+  paint("r-frac",  asFraction(v));
+  paint("r-hex",   asHex(v));
+  paint("r-bin",   asBinary(v));
+  showProof(money);
+}
+input.addEventListener("input", render);
+
+document.querySelectorAll(".presets button").forEach(b=>{
+  b.addEventListener("click", ()=>{ input.value = b.dataset.v; render(); input.focus(); });
+});
+
+/* token wall — show the living map */
+const wall = document.getElementById("wall");
+Object.entries(TOK).forEach(([ch,tok])=>{
+  const label = ch === " " ? "␣" : ch;
+  const d = document.createElement("div");
+  d.className = "tok";
+  d.innerHTML = "<b>"+label+"</b> "+tok;
+  wall.appendChild(d);
+});
+
+render();
+</script>
+</body>
+</html>

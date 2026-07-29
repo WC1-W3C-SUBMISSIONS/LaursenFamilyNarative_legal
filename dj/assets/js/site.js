@@ -81,6 +81,7 @@
         [
           ["editor.html", "fa-code", "Live Code Lab"],
           ["converter.html", "fa-wand-magic-sparkles", "Prompt Forge"],
+          ["polymorphism.html", "fa-superscript", "Polymorphism Engine"],
           ["analytics.html", "fa-gauge-high", "Analytics Deck"],
           ["emulator.html", "fa-gamepad", "Arcade"],
           ["index.html#process", "fa-diagram-project", "The Process"],
