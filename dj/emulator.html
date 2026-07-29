@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OKTAVE — Arcade · Retro Console Emulator</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous" />
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css" rel="stylesheet" crossorigin="anonymous" />
+<link href="assets/css/site.css" rel="stylesheet" />
+<style>
+  .arcade{ max-width:1180px; margin-inline:auto; }
+  .systems{ display:flex; flex-wrap:wrap; gap:.7rem; justify-content:center; }
+  .sys{
+    display:flex; flex-direction:column; align-items:center; gap:.5rem; width:120px;
+    padding:1rem .6rem; border:1px solid var(--line); border-radius:16px; background:var(--ink-2);
+    color:var(--tan-soft); cursor:pointer; transition:all .4s var(--ease-swing);
+  }
+  .sys i{ font-size:1.5rem; color:var(--tan); transition:color .4s; }
+  .sys .name{ font-family:var(--f-mono); font-size:.72rem; letter-spacing:.08em; text-align:center; }
+  .sys .ext{ font-family:var(--f-mono); font-size:.6rem; color:var(--tan-soft); opacity:.6; }
+  .sys:hover{ transform:translateY(-4px); border-color:var(--line-3); }
+  .sys.active{ border-color:var(--sunburst); background:rgba(245,166,35,.08); color:var(--tan-bright); box-shadow:0 0 0 1px rgba(245,166,35,.2) inset; }
+  .sys.active i{ color:var(--sunburst); }
+
+  .stage{ position:relative; border:1px solid var(--line); border-radius:20px; overflow:hidden;
+    background:#000; aspect-ratio:4/3; max-height:70vh; margin-inline:auto; }
+  .stage.wide{ aspect-ratio:16/9; }
+  #game{ width:100%; height:100%; }
+
+  .dropzone{
+    position:absolute; inset:0; display:grid; place-items:center; text-align:center; padding:2rem;
+    background:
+      radial-gradient(60% 60% at 50% 40%, rgba(245,166,35,.08), transparent 60%),
+      repeating-linear-gradient(45deg, rgba(203,179,137,.03) 0 12px, transparent 12px 24px), #060606;
+    transition:background .3s; cursor:pointer;
+  }
+  .dropzone.drag{ background:rgba(245,166,35,.12); }
+  .dropzone .ring{ width:96px; height:96px; border:1px dashed var(--line-3); border-radius:50% 50% 50% 10px;
+    display:grid; place-items:center; margin:0 auto 1.2rem; transform:rotate(-8deg);
+    animation:spin 18s linear infinite; }
+  .dropzone .ring i{ font-size:2rem; color:var(--sunburst); }
+  @keyframes spin{ to{ transform:rotate(352deg);} }
+  .dropzone h3{ font-size:1.5rem; }
+  .dropzone small{ font-family:var(--f-mono); color:var(--tan-soft); }
+
+  .pad{ display:flex; flex-wrap:wrap; gap:.6rem; justify-content:center; margin-top:1.4rem; }
+  .keyhint{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:.5rem; }
+  .keyhint .row{ display:flex; justify-content:space-between; padding:.5rem .8rem; border:1px solid var(--line-2);
+    border-radius:10px; font-family:var(--f-mono); font-size:.76rem; color:var(--tan-soft); }
+  .keyhint .row b{ color:var(--tan-bright); font-weight:500; }
+  kbd{ background:var(--ink-3); border:1px solid var(--line); border-radius:6px; padding:.05rem .4rem;
+    font-family:var(--f-mono); font-size:.72rem; color:var(--tan-bright); }
+</style>
+</head>
+<body data-page="emulator">
+<main>
+  <section class="section" style="padding-block:clamp(40px,6vw,80px) clamp(24px,3vw,40px)">
+    <div class="arcade text-center reveal in">
+      <div class="sec-index mb-2">DECK 04 — ARCADE</div>
+      <h1 style="font-size:clamp(2rem,6vw,3.6rem)">Classics only.<br><span class="text-sun">Cartridge in, world out.</span></h1>
+      <p class="mx-auto mt-3" style="max-width:660px;color:var(--tan-soft)">
+        A full in-browser emulator powered by <span class="mono text-hi">EmulatorJS</span>. Pick a console,
+        drop your own ROM, and it boots — Nintendo, N64, PlayStation and Atari, no install, all client-side.
+        Nothing you load ever leaves this tab.
+      </p>
+    </div>
+  </section>
+
+  <section style="padding-inline:clamp(16px,4vw,60px)">
+    <div class="arcade">
+      <!-- system picker -->
+      <div class="systems mb-4 reveal">
+        <div class="sys active" data-core="snes"      data-ratio="4/3"  data-ext=".sfc .smc"><i class="fa-solid fa-gamepad"></i><span class="name">Super Nintendo</span><span class="ext">SFC / SMC</span></div>
+        <div class="sys" data-core="nes"       data-ratio="4/3"  data-ext=".nes"><i class="fa-solid fa-gamepad"></i><span class="name">Nintendo (NES)</span><span class="ext">NES</span></div>
+        <div class="sys" data-core="n64"       data-ratio="4/3"  data-ext=".z64 .n64 .v64"><i class="fa-solid fa-cube"></i><span class="name">Nintendo 64</span><span class="ext">Z64 / N64</span></div>
+        <div class="sys" data-core="psx"       data-ratio="4/3"  data-ext=".bin .cue .pbp .chd"><i class="fa-solid fa-compact-disc"></i><span class="name">PlayStation</span><span class="ext">BIN / CUE</span></div>
+        <div class="sys" data-core="atari2600" data-ratio="4/3"  data-ext=".a26 .bin"><i class="fa-solid fa-joystick" ></i><span class="name">Atari 2600</span><span class="ext">A26 / BIN</span></div>
+      </div>
+
+      <div class="stage" id="stage">
+        <div class="dropzone" id="drop">
+          <div>
+            <div class="ring"><i class="fa-solid fa-compact-disc"></i></div>
+            <h3 class="text-cream mb-2">Drop a <span id="curName">Super Nintendo</span> ROM</h3>
+            <small>Accepts <span id="curExt">.sfc .smc</span> · or click to browse · loaded locally, never uploaded</small>
+            <div class="pad">
+              <button class="btn-wire solid" id="pick" data-magnet><i class="fa-solid fa-folder-open"></i> Choose ROM</button>
+            </div>
+          </div>
+        </div>
+        <div id="game"></div>
+      </div>
+      <input type="file" id="file" hidden />
+
+      <div class="d-flex flex-wrap gap-2 justify-content-center mt-3">
+        <button class="btn-ghost" id="reset" disabled><i class="fa-solid fa-rotate-left"></i> Eject / New ROM</button>
+        <button class="btn-ghost" id="full"  disabled><i class="fa-solid fa-expand"></i> Fullscreen</button>
+        <span class="chip"><i class="fa-solid fa-shield-halved"></i> 100% local · no ROMs bundled</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-block:clamp(48px,7vw,90px)">
+    <div class="arcade">
+      <div class="eyebrow mb-3 reveal">Default controls</div>
+      <div class="keyhint reveal">
+        <div class="row"><span>D-Pad</span><b><kbd>← ↑ → ↓</kbd></b></div>
+        <div class="row"><span>A / B</span><b><kbd>X</kbd> <kbd>Z</kbd></b></div>
+        <div class="row"><span>X / Y</span><b><kbd>S</kbd> <kbd>A</kbd></b></div>
+        <div class="row"><span>Start</span><b><kbd>Enter</kbd></b></div>
+        <div class="row"><span>Select</span><b><kbd>Shift</kbd></b></div>
+        <div class="row"><span>L / R</span><b><kbd>Q</kbd> <kbd>W</kbd></b></div>
+        <div class="row"><span>Save / Load state</span><b>in-menu</b></div>
+        <div class="row"><span>Gamepad</span><b>plug &amp; play</b></div>
+      </div>
+      <p class="mono mt-4 reveal" style="font-size:.78rem;color:var(--tan-soft);max-width:720px">
+        Cores load on demand from the EmulatorJS CDN the first time you boot a system. PlayStation &amp; N64
+        titles are heavier — give them a moment. Remap anything from the in-emulator control menu.
+      </p>
+    </div>
+  </section>
+</main>
+
+<script src="assets/js/site.js"></script>
+<script>
+/* ---- system picker ---- */
+const systems = document.querySelectorAll('.sys');
+const stage   = document.getElementById('stage');
+const drop    = document.getElementById('drop');
+const fileEl  = document.getElementById('file');
+const curName = document.getElementById('curName');
+const curExt  = document.getElementById('curExt');
+const resetBtn= document.getElementById('reset');
+const fullBtn = document.getElementById('full');
+let core = 'snes', booted = false;
+
+function selectSys(el){
+  if(booted) return;                       // lock while a game is running
+  systems.forEach(s=>s.classList.remove('active'));
+  el.classList.add('active');
+  core = el.dataset.core;
+  curName.textContent = el.querySelector('.name').textContent;
+  curExt.textContent  = el.dataset.ext;
+  stage.classList.toggle('wide', el.dataset.ratio === '16/9');
+}
+systems.forEach(el=> el.addEventListener('click', ()=>selectSys(el)));
+
+/* ---- ROM intake ---- */
+document.getElementById('pick').addEventListener('click', ()=> fileEl.click());
+drop.addEventListener('click', (e)=>{ if(e.target.id==='pick') return; fileEl.click(); });
+fileEl.addEventListener('change', ()=>{ if(fileEl.files[0]) boot(fileEl.files[0]); });
+
+['dragenter','dragover'].forEach(ev=> drop.addEventListener(ev, e=>{ e.preventDefault(); drop.classList.add('drag'); }));
+['dragleave','drop'].forEach(ev=> drop.addEventListener(ev, e=>{ e.preventDefault(); drop.classList.remove('drag'); }));
+drop.addEventListener('drop', e=>{ const f=e.dataTransfer.files[0]; if(f) boot(f); });
+
+/* ---- boot EmulatorJS with a local blob URL ---- */
+function boot(file){
+  const url = URL.createObjectURL(file);
+  drop.style.display = 'none';
+  window.EJS_player     = '#game';
+  window.EJS_core       = core;
+  window.EJS_gameUrl    = url;
+  window.EJS_gameName   = file.name.replace(/\.[^.]+$/,'');
+  window.EJS_pathtoData = 'https://cdn.jsdelivr.net/npm/@emulatorjs/emulatorjs@4.2.1/data/';
+  window.EJS_startOnLoaded = true;
+  window.EJS_color      = '#f5a623';
+  const s = document.createElement('script');
+  s.src = window.EJS_pathtoData + 'loader.js';
+  document.body.appendChild(s);
+  booted = true;
+  resetBtn.disabled = false; fullBtn.disabled = false;
+  systems.forEach(x=> x.style.opacity = x.classList.contains('active') ? 1 : .4);
+}
+
+/* Eject = hard reload (cleanest way to tear the emulator down) */
+resetBtn.addEventListener('click', ()=> location.reload());
+fullBtn.addEventListener('click', ()=>{
+  const el = document.getElementById('game').querySelector('canvas') || stage;
+  if(el.requestFullscreen) el.requestFullscreen();
+});
+</script>
+</body>
+</html>
