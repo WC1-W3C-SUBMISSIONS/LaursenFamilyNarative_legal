@@ -8,8 +8,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous" />
 <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css" rel="stylesheet" crossorigin="anonymous" />
-<!-- polymorphism.css MUST load first: it declares every literal this page is allowed to use -->
-<link href="assets/css/polymorphis.css" rel="stylesheet" />
+<!-- FCSS 000 hydration pad MUST load first: it owns every ASCII literal this page composes from -->
+<link href="assets/css/fcss.000.hydration-pad.css" rel="stylesheet" />
 <link href="assets/css/site.css" rel="stylesheet" />
 <style>
   .poly{ max-width:1080px; margin-inline:auto; }
@@ -165,16 +165,17 @@
 <script>
 /* =========================================================
    Every character this console can print maps to a token
-   that is declared once in polymorphis.css. If a character
-   has no root token, we refuse to render it — that is the
-   whole discipline: nothing prints unless the root allows it.
+   declared once in fcss.000.hydration-pad.css (the ch-alias
+   layer). If a character has no root token, we refuse to
+   render it — that is the whole discipline: nothing prints
+   unless the pad allows it.
    ========================================================= */
 const TOK = {
-  "0":"--glyph-0","1":"--glyph-1","2":"--glyph-2","3":"--glyph-3","4":"--glyph-4",
-  "5":"--glyph-5","6":"--glyph-6","7":"--glyph-7","8":"--glyph-8","9":"--glyph-9",
-  "A":"--glyph-A","B":"--glyph-B","C":"--glyph-C","D":"--glyph-D","E":"--glyph-E","F":"--glyph-F",
-  ".":"--symbol-period", ",":"--symbol-comma", "$":"--symbol-dollar",
-  "-":"--symbol-hyphen", " ":"--symbol-space", "/":"--symbol-fraction-slash"
+  "0":"--fcss-ch-num-0","1":"--fcss-ch-num-1","2":"--fcss-ch-num-2","3":"--fcss-ch-num-3","4":"--fcss-ch-num-4",
+  "5":"--fcss-ch-num-5","6":"--fcss-ch-num-6","7":"--fcss-ch-num-7","8":"--fcss-ch-num-8","9":"--fcss-ch-num-9",
+  "A":"--fcss-ch-A","B":"--fcss-ch-B","C":"--fcss-ch-C","D":"--fcss-ch-D","E":"--fcss-ch-E","F":"--fcss-ch-F",
+  ".":"--fcss-ch-dot", ",":"--fcss-ch-comma", "$":"--fcss-ch-dollar",
+  "-":"--fcss-ch-hyphen", " ":"--fcss-ch-space", "/":"--fcss-ch-slash"
 };
 
 /* string -> a chain of var() references (never the literal itself) */
